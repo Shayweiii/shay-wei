@@ -1,0 +1,2 @@
+React Bits Infinite Menu adapted for Shay Wei's vanilla portfolio.
+Original component: https://reactbits.dev/components/infinite-menu

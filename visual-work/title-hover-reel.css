@@ -1,0 +1,123 @@
+/* Floating preview only: the original title, tspan and scroll layout are untouched. */
+.title-hover-reel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  width: clamp(320px, 35vw, 510px);
+  height: min(540px, 72vh);
+  pointer-events: none;
+  visibility: hidden;
+  contain: layout style;
+}
+.title-hover-reel__frame {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(56, 46, 38, .13);
+  border-radius: 5px;
+  background: #efefed;
+  box-shadow: 0 12px 34px rgba(46, 38, 32, .16);
+  opacity: 0;
+  transform: scale(.76) rotate(-3deg);
+  clip-path: inset(17% 12% round 28px);
+  transition: opacity 180ms ease, transform 480ms cubic-bezier(.22, 1, .36, 1), clip-path 480ms cubic-bezier(.22, 1, .36, 1);
+}
+.title-hover-reel[data-open] { visibility: visible; }
+.title-hover-reel[data-open] .title-hover-reel__frame {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  clip-path: inset(0 round 5px);
+}
+.title-hover-reel[data-closing] { visibility: visible; }
+.title-hover-reel__strip {
+  height: 100%;
+  transition: translate 620ms cubic-bezier(.22, 1, .36, 1);
+}
+.title-hover-reel__shot {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 54px;
+  background: #efefed;
+}
+.title-hover-reel__image { min-width: 0; min-height: 0; padding: 8px 8px 0; }
+.title-hover-reel__image img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.title-hover-reel__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 11px;
+  color: #353632;
+  font: 12px/1.4 Arial, sans-serif;
+  letter-spacing: 0;
+}
+.title-hover-reel__caption span:last-child { color: #81837c; font: 9px/1 monospace; }
+.title-hover-reel__caption small { display: block; margin-top: 5px; font: 10px/1.3 Arial, sans-serif; color: #777970; }
+.title-hover-reel__caption span:last-child { text-align: right; }
+.portfolio-word[data-reel-title], [data-reel-hovering] .pr_section { cursor: zoom-in; }
+.portfolio-word[data-reel-title]:focus-visible { outline: 1px dashed rgba(156, 76, 45, .7); outline-offset: 8px; }
+.title-artwork-link {
+  appearance: none; border: 0; border-bottom: 1px solid #96918c; border-radius: 0;
+  padding: 4px 0; margin: 0 20px 0 0; background: transparent; color: inherit;
+  font: 12px/1.5 Arial, sans-serif; cursor: zoom-in; min-height: 32px;
+}
+.title-artwork-link:hover { color: #b84f29; border-color: currentColor; }
+.title-artwork-link:focus-visible { outline: 2px solid #c96137; outline-offset: 4px; }
+.title-artwork-open { overscroll-behavior: none; }
+html.title-artwork-open, body.title-artwork-open { overflow: hidden !important; }
+html.title-artwork-open { scrollbar-gutter: stable; }
+.title-artwork {
+  position: fixed; inset: 0; box-sizing: border-box; margin: auto; padding: 0;
+  width: calc(100% - 48px); max-width: 1700px; height: calc(100dvh - 48px); max-height: none;
+  color: #f3f1ed; background: #1c1d1b; border: 1px solid #44463f; border-radius: 8px;
+  box-shadow: 0 24px 80px #1118; overflow: hidden; font: 14px/1.5 Arial, sans-serif;
+}
+.title-artwork::backdrop { background: #171914ba; backdrop-filter: blur(8px); }
+.title-artwork__shell { display: grid; grid-template-rows: 58px minmax(0,1fr) 58px; height: 100%; }
+.title-artwork__toolbar, .title-artwork__controls {
+  position: static; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; margin: 0; color: inherit; font: 11px/1.4 monospace; letter-spacing: .06em;
+}
+.title-artwork__toolbar { border-bottom: 1px solid #ffffff20; }
+.title-artwork__toolbar [data-artwork-count] { color: #b6b9ac; margin-left: 18px; }
+.title-artwork__controls { border-top: 1px solid #ffffff20; }
+.title-artwork button {
+  appearance: none; border: 1px solid transparent; border-radius: 3px; background: transparent;
+  padding: 10px 12px; min-height: 44px; color: inherit; font: 12px/1.4 Arial, sans-serif; cursor: pointer;
+}
+.title-artwork button:hover { background: #ffffff12; }
+.title-artwork button:focus-visible, .title-artwork__stage:focus-visible { outline: 2px solid #ff9062; outline-offset: -3px; }
+.title-artwork__body { display: grid; grid-template-columns: minmax(0,1fr) 290px; min-height: 0; }
+.title-artwork__stage {
+  min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain;
+  display: flex; align-items: center; justify-content: center; padding: 24px; background: #242621;
+}
+.title-artwork__stage img { display: block; width: 100%; height: 100%; object-fit: contain; flex: none; }
+.title-artwork[data-zoomed] .title-artwork__stage { display: block; }
+.title-artwork[data-zoomed] .title-artwork__stage img { width: 180%; height: auto; max-width: none; max-height: none; }
+.title-artwork__details { overflow: auto; overscroll-behavior: contain; padding: 34px 25px; border-left: 1px solid #ffffff20; }
+.title-artwork__details [data-artwork-style] { font: 11px/1.5 monospace; text-transform: uppercase; color: #ff996e; margin: 0 0 18px; }
+.title-artwork__details h2 { font: 400 25px/1.2 Arial, sans-serif; letter-spacing: -.02em; margin: 0 0 22px; color: inherit; }
+.title-artwork__details [data-artwork-description] { color: #ced0c6; font: 14px/1.65 Arial, sans-serif; margin: 0; }
+.title-artwork__details [data-artwork-status] { font-size: 12px; color: #ffb28b; }
+@media (max-width: 700px) {
+  .title-artwork { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+  .title-artwork__shell { grid-template-rows: 56px minmax(0,1fr) 60px; }
+  .title-artwork__toolbar, .title-artwork__controls { padding: 0 10px; }
+  .title-artwork__body { grid-template-columns: 1fr; grid-template-rows: minmax(0,1fr) minmax(120px,27%); }
+  .title-artwork__stage { padding: 12px; }
+  .title-artwork__details { border-left: 0; border-top: 1px solid #ffffff20; padding: 16px 20px; }
+  .title-artwork__details h2 { font-size: 20px; margin-bottom: 12px; }
+  .title-artwork__details [data-artwork-style] { margin-bottom: 8px; }
+  .title-artwork-link { min-height: 44px; }
+}
+.title-hover-reel[data-reduced] .title-hover-reel__frame,
+.title-hover-reel[data-reduced] .title-hover-reel__strip { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .title-hover-reel__frame, .title-hover-reel__strip { transition: none; }
+}
+@media (max-width: 900px), (hover: none), (pointer: coarse) {
+  .title-hover-reel { display: none; }
+}

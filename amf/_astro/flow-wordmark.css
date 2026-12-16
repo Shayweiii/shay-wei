@@ -1,0 +1,32 @@
+.flow-wordmark {
+  position: relative;
+}
+.flow-wordmark > img,
+.flow-wordmark > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  visibility: hidden;
+}
+.flow-wordmark.has-poster:not(.is-waiting, .is-playing, .is-looping, .is-compact) > img:not(.flow-motion, .flow-cycle),
+.flow-wordmark.is-playing:not(.is-compact) > .flow-motion,
+.flow-wordmark.is-looping:not(.is-compact) > .flow-cycle {
+  visibility: visible;
+}
+.flow-wordmark:is(.has-poster, .is-waiting, .is-playing, .is-looping):not(.is-compact) > :is(svg, span) {
+  opacity: 0;
+}
+h1.flow-wordmark {
+  aspect-ratio: 1824 / 392;
+}
+h1.flow-wordmark > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  font-size: clamp(1.5rem, 5vw, 6rem);
+  white-space: nowrap;
+}

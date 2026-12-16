@@ -1,0 +1,23 @@
+/* Scroll anchoring measures the embedded section in the same frame as each height update. */
+.visual-section { height: 1815vh; transition-property: none; padding: 0; margin: 0; background: transparent; color: #121212; }
+.visual-section__anchor { position: absolute; inset: 0 auto auto 0; }
+.visual-section__viewport { position: sticky; top: 0; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; }
+.visual-section iframe { width: 100%; height: 100%; border: 0; display: block; background: transparent; }
+.visual-entry { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: clip; }
+.visual-section[data-preview-outside] .visual-entry { visibility: hidden; }
+.visual-section[data-vessel-live] .visual-entry { opacity: 0; visibility: hidden; transition: opacity .12s linear, visibility 0s linear .12s; }
+@media (prefers-reduced-motion: reduce) { .visual-section[data-vessel-live] .visual-entry { transition: none; } }
+.visual-entry__intro { position: absolute; inset: 19% 0 auto; margin: 0; transform: translateY(calc(-100% - 8px)); text-align: center; font: 400 19px/22px "Helvetica Neue", Arial, sans-serif; color: #121212; }
+.visual-section[data-embed-document] .visual-entry__intro { visibility: hidden; }
+/* The cropped, transparent first draw uses the same vertical camera FOV at every desktop aspect ratio. */
+.visual-entry__art { position: absolute; top: 20.1111%; left: 50%; height: 79.8889%; aspect-ratio: 1522/1438; transform: translateX(-53.2852%); }
+.visual-entry picture, .visual-entry img { display: block; width: 100%; height: 100%; }
+.visual-entry__data { pointer-events: auto; position: absolute; left: 51.9%; top: 61.7%; transform: translate(-50%,-50%); width: 27%; height: 8%; min-height: 32px; border: 0; padding: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.visual-entry__data:focus-visible { outline: 2px solid #121212; outline-offset: 3px; }
+.visual-section[data-vessel-compact] .visual-entry__intro { position: relative; inset: auto; margin: 90px 0 0; padding: 0 15px; transform: none; font-size: 15px; line-height: 19px; letter-spacing: -.02em; }
+.visual-section[data-vessel-compact] .visual-entry__intro br { display: none; }
+.visual-section[data-vessel-compact] .visual-entry__art { position: relative; top: auto; left: auto; margin: 59px auto 0; width: min(100%,81.42svh); height: min(113vw,92svh); aspect-ratio: auto; transform: none; }
+.visual-section[data-vessel-compact] .visual-entry picture { mask-image: linear-gradient(to bottom,transparent,black 2%,black 96%,transparent); }
+.visual-section[data-vessel-compact] .visual-entry img { object-fit: cover; object-position: top center; }
+.visual-section[data-vessel-compact] .visual-entry__data { left: 50.753%; top: 68.466%; width: max(44px,24.718%); height: 6.797%; min-height: 44px; }
+@media (max-width: 899px) { .visual-section { height: 450vh; } }

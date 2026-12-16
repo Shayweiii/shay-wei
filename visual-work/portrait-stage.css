@@ -1,0 +1,27 @@
+.portrait-stage {
+  overflow: hidden;
+  background: #070707;
+  isolation: isolate;
+  container-type: size;
+}
+.portrait-stage > .portrait-photo,
+.portrait-stage > .portrait-light {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  /* The 1672px original sits in the middle half of the wider plate.
+     Fit that original to the stage, letting its new surroundings fill the sides. */
+  width: max(100%, min(200%, calc(100cqh * 3344 / 941)));
+  height: auto;
+  aspect-ratio: 3344 / 941;
+  object-fit: contain;
+  pointer-events: none;
+  /* Keep the pictured hands at the opening's center. Their size stays fixed
+     as the clip opens and the full composition moves into registration. */
+  transform: translate(calc(-50% + 4.791% * var(--tableau-focus-amount, 0)), calc(-50% + 3.133% * var(--tableau-focus-amount, 0)));
+}
+.portrait-stage > .portrait-photo { filter: grayscale(1); }
+.portrait-stage > .portrait-light,
+.portrait-stage[data-relit] > .portrait-photo { visibility: hidden; }
+.portrait-stage[data-relit] > .portrait-light { visibility: visible; }

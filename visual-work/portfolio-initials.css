@@ -1,0 +1,36 @@
+/* Original large inline words; only the requested middle pair adds a staggered column. */
+.contents_wrap .main.m2 .portfolio-word-title .portfolio-word{display:inline-block;white-space:nowrap}
+.contents_wrap .main.m2 .portfolio-word-title .tspan.tspan_w{width:17.5vw}
+.contents_wrap .main.m2 .portfolio-word-title .tspan.tspan_2{width:24vw}
+.contents_wrap .main.m2 .portfolio-word-title .tspan.tspan_5{width:11vw}
+@media(min-width:769px){
+ .contents_wrap .main.m2 .row_section.rs2 .portfolio-word-pair{width:183vw;display:grid;grid-template-columns:94vw 85vw;column-gap:4vw;align-items:start}
+ .contents_wrap .main.m2 .portfolio-word-pair .portfolio-word:last-child{margin-top:5vw}
+}
+
+/* Saturated orange fallback for the accepted raised glass headings. */
+.contents_wrap .main.m2 .portfolio-word-title .portfolio-suffix{color:#f4652e}
+
+/* Glyph treatment stays independent of the original 3D initials and layout. */
+html[data-title-glass] .contents_wrap .main.m2 .portfolio-word-title .portfolio-suffix,
+html[data-title-glass] .edit-sequence__word{
+ display:inline-block;
+ /* Tight tracking lets the last glyph extend past the word's advance width. */
+ padding-inline-end:.1em;
+ margin-inline-end:-.1em;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%23f45113'/%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+ background-clip:text;-webkit-background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;
+ -webkit-text-stroke:.55px rgba(255,221,197,.48);
+}
+html[data-title-glass="inset"] .contents_wrap .main.m2 .portfolio-word-title .portfolio-suffix,
+html[data-title-glass="inset"] .edit-sequence__word{filter:url(#title-glass-inset)}
+html[data-title-glass="raised"] .contents_wrap .main.m2 .portfolio-word-title .portfolio-suffix,
+html[data-title-glass="raised"] .edit-sequence__word{filter:url(#title-glass-raised)}
+.title-glass-comparison{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px;border:1px solid rgba(89,65,51,.15);border-radius:16px;background:rgba(255,250,246,.93);box-shadow:0 6px 30px rgba(72,46,32,.12);color:#41372f;font:13px/1.3 Arial,sans-serif;white-space:nowrap}
+.title-glass-comparison div{display:flex;gap:4px}
+.title-glass-comparison button{border:0;border-radius:9px;padding:10px 15px;background:transparent;color:#65584e;font:inherit;cursor:pointer}
+.title-glass-comparison button[aria-pressed="true"]{background:#f87449;color:#fff}
+.title-glass-comparison button:focus-visible{outline:2px solid #953c23;outline-offset:2px}
+.title-glass-comparison small{font-size:11px;color:#82756a}
+@media(max-width:900px){.title-glass-comparison{display:none}}

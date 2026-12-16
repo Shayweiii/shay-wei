@@ -1,0 +1,169 @@
+/* Alternate chronological works on independent rails; both move with the page. */
+:host {
+  --rail: 32.5%;
+  --gutter: clamp(5px, .75vw, 14px);
+  --slot-height: clamp(54svh, 41vw, 81svh);
+  --stagger: calc(var(--slot-height) * .48);
+  display: block;
+  position: relative;
+  color: #fff;
+}
+*, *::before, *::after { box-sizing: border-box; }
+:host([data-edit-showcase]) { overflow: clip; }
+.edit-strip {
+  display: grid;
+  grid-template-columns: var(--rail) 1fr var(--rail);
+  grid-auto-rows: var(--slot-height);
+  gap: var(--gutter) 0;
+  padding-inline: var(--gutter);
+}
+.edit-strip:has(.edit-card:last-child:nth-child(even)) { padding-bottom: var(--stagger); }
+.edit-card {
+  appearance: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.edit-card:nth-child(odd) { grid-column: 1; }
+.edit-card:nth-child(even) { grid-column: 3; top: var(--stagger); }
+.edit-art {
+  position: relative;
+  width: 100%;
+  height: 92%;
+  display: grid;
+  place-items: center;
+  animation: paper-drift 5.2s ease-in-out -2s infinite alternate;
+  animation-play-state: paused;
+}
+.edit-card:nth-child(even) .edit-art {
+  animation-duration: 6.1s;
+  animation-delay: -5.2s;
+  animation-direction: alternate-reverse;
+}
+:host([data-motion-active]) .edit-card[data-floating] .edit-art {
+  will-change: transform;
+  animation-play-state: running;
+}
+@keyframes paper-drift {
+  from { translate: 0 clamp(-6px,-.55vh,-2px); }
+  to { translate: 0 clamp(2px,.55vh,6px); }
+}
+.edit-cover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: scale-down;
+}
+.edit-paper {
+  position: relative;
+  overflow: hidden;
+  /* Match the flat 4:5 poster's original scale-down inside the 92%-high art slot. */
+  width: min(100%, calc(var(--slot-height) * .92 * 4 / 5), 1440px);
+  aspect-ratio: 4 / 5;
+}
+.edit-paper[data-pending] > :not(.edit-thumb) { visibility: hidden; }
+.edit-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .14s linear;
+}
+.edit-paper[data-pending] > .edit-thumb { opacity: 1; }
+.edit-texture {
+  position: absolute;
+  left: 0;
+  top: 32.6666667%;
+  width: 100%;
+  height: 58%;
+  pointer-events: none;
+}
+.edit-card:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+:host([data-edit-showcase-label]) {
+  position: absolute;
+  z-index: 9;
+  inset: 0 var(--rail) auto;
+  height: 100vh;
+  transform: translate3d(0, var(--showcase-offset, 0px), 0);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+:host([hidden]) { display: none; }
+.edit-label {
+  position: relative;
+  width: 92%;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 75%);
+}
+.edit-name-window {
+  position: relative;
+  overflow: hidden;
+  padding-block: 2px;
+}
+.edit-name, .edit-name-out {
+  display: block;
+  font: 500 clamp(16px,1.55vw,32px)/1.05 PPSupplySans,"Helvetica Neue",Arial,sans-serif;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  text-transform: uppercase;
+}
+.edit-name-ink { display: block; }
+.edit-name-out {
+  position: absolute;
+  inset: 2px 0 auto;
+  opacity: 0;
+}
+.edit-controls {
+  position: absolute;
+  inset: calc(100% + .5rem) 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.edit-date, .edit-play {
+  font: 400 clamp(10px,.72vw,15px)/1.3 PPSupplyMono,monospace;
+  text-transform: uppercase;
+}
+.edit-play {
+  pointer-events: auto;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 10px 12px;
+  cursor: pointer;
+  text-shadow: inherit;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.edit-play:focus-visible { outline: 1px solid white; outline-offset: -3px; }
+@media(max-width:700px) {
+  :host {
+    --rail: 31%;
+    --gutter: 4px;
+    --slot-height: max(30svh,39vw);
+  }
+  .edit-label { width: 96%; }
+  .edit-name, .edit-name-out { font-size: clamp(12px,3.55vw,20px); }
+  .edit-date,.edit-play { font-size: 10px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .edit-art { transform: none; animation: none; }
+  .edit-thumb { transition: none; }
+}

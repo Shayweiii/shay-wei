@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script data-home-reload-reset>
+(() => {
+  // A full homepage refresh starts at the hero; direct section links and case routes stay usable.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const isReload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  if (!isReload || location.hash.startsWith('#/case/')) return;
+  history.replaceState(history.state, '', location.pathname + location.search + '#/');
+  window.scrollTo({left:0,top:0,behavior:'instant'});
+})();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shay Wei - multidisciplinary designer working across UI/UX, motion, video and AI.">
+  <title>Shay Wei - Multidisciplinary Designer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css?v=20261216-receipt">
+  <link rel="stylesheet" href="ai-works/layers.css?v=20261216-demo">
+  <link rel="stylesheet" href="assets/about/entry.css?v=20260925-lamination2">
+  <link rel="stylesheet" href="about.css?v=20261216-contact">
+  <link rel="stylesheet" href="project-case.css?v=20261216-yield">
+  <link rel="stylesheet" href="visual-section.css?v=20261126-site-paths">
+  <link rel="stylesheet" href="portfolio-scroll.css?v=20261022-scroll-4">
+  <link rel="stylesheet" href="video-performance/dialog.css?v=20261120-evidence-en-66">
+</head>
+<body><script data-portfolio-shell src="assets/portfolio-entry.js?v=20261126-tape"></script>
+  <button class="nav-toggle" type="button" aria-label="Open portfolio navigation" aria-expanded="false" aria-controls="work-links" data-nav-toggle>
+    <span></span><span></span>
+  </button>
+
+  <aside class="work-index" data-work-index aria-label="Portfolio disciplines">
+    <div class="work-index__panel">
+      <div class="work-index__head"><strong>SHAY WEI</strong><time>2026</time></div>
+      <div class="work-index__location" data-chapter-tag>
+        <span data-chapter-index>00</span><span data-chapter-name>INTRO</span>
+      </div>
+      <button type="button" class="work-index__switch" aria-expanded="false" aria-controls="work-links" data-index-toggle>WORK INDEX</button>
+      <div class="work-index__body">
+      <nav id="work-links" aria-label="Work index">
+        <a href="#design" data-nav="design">
+          <span>DESIGN</span><b>01</b><small>Motion and interaction</small>
+        </a>
+        <div class="work-index__subnav">
+          <a href="#motion">MOTION</a>
+          <a href="#uiux">UI / UX</a>
+        </div>
+        <a href="#poster" data-nav="video">
+          <span>VISUAL DESIGN</span><b>02</b><small>Posters and video</small>
+        </a>
+        <a href="#ai" data-nav="ai">
+          <span>AI WORKS</span><b>03</b><small>Framekit and PageTune</small>
+        </a>
+        <a href="#about" data-nav="about"><span>ABOUT ME</span><b>04</b></a>
+        <a href="#contact" data-nav="contact"><span>CONTACT</span><b>05</b></a>
+      </nav>
+      <div class="work-index__foot">
+        <span>SHAY WEI</span>
+        <span>INTERACTION &amp; MOTION</span>
+      </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="site-main" data-route-outlet></main>
+
+  <dialog class="gallery" data-gallery hidden aria-label="Project gallery"></dialog>
+  <script src="data.js?v=20261216-yield"></script>
+  <script src="muse/assets/4d9dcc57724a.js"></script>
+  <script src="muse/assets/7ae77cbf1b23.js"></script>
+  <script src="assets/vendor/ScrollSmoother.min.js"></script>
+  <script src="portfolio-scroll.js?v=20261213-scroll2"></script>
+  <script>window.portfolioScroll = createPortfolioScroll('[data-route-outlet]');</script>
+  <script src="video-performance/host.js?v=20261123-stats-route"></script>
+  <script src="visual-section.js?v=20261213-scroll2"></script>
+  <script src="helix.js?v=20261216-dial"></script>
+  <script src="app.js?v=20261216-glide"></script>
+  <script>if(location.hostname==='127.0.0.1'&&new URLSearchParams(location.search).has('scrollcheck'))import('./scroll-check.js?v=3');</script>
+</body>
+</html>
+

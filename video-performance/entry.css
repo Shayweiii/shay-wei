@@ -1,0 +1,141 @@
+.video-mobile-vessel {
+  position: relative;
+}
+.video-mobile-entry {
+  position: absolute;
+  left: 50.753%;
+  top: 68.466%;
+  width: max(44px, 24.718%);
+  height: 6.797%;
+  min-height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 1;
+  background: transparent;
+}
+.video-mobile-entry span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.video-mobile-entry:focus-visible {
+  outline: 3px solid #121514;
+  outline-offset: 3px;
+}
+/* Prepaint the white LED fades. The original rounded ends, overlap and flicker use these same elements. */
+.contents_wrap .main.m1 .led_section .led_item :is(.led_l, .led_b) {
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAEACAYAAAByPhyYAAAAKUlEQVR42mP4//9/JxMDAwMDEwMDw3/yWP9HDRg1gBoGjIbGqAH0NQAA/EeN/NqdsTIAAAAASUVORK5CYII=") center / 100% 100% no-repeat;
+}
+.contents_wrap .main.m1 .led_section .led_item .led_shadow {
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAEACAYAAAByPhyYAAAAKklEQVR42mP4//+/DxMDAwMDnPiPysUm9n8o6BiyDh+5OkYDZzTK6KsDAEZ2UPz81rHtAAAAAElFTkSuQmCC") center / 100% 100% no-repeat;
+}
+.contents_wrap .main.m1 .building_section::after {
+  pointer-events: none;
+}
+.video-mobile-reading { display: none; }
+
+@media (min-width: 901px) {
+  /* The front label now starts higher, directly below the introduction. */
+  .contents_wrap .main.m1 .intro_copy {
+    transform: translateY(calc(-100% - 8px));
+  }
+  .contents_wrap .scroll_down_info {
+    left: clamp(8px, 2vw, 40px);
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 900px) {
+  #smooth-wrapper main.contents_wrap {
+    overflow-x: clip;
+    overflow-y: visible;
+    --vessel-height: min(113vw, 92svh);
+    --vessel-width: min(100%, 81.42svh);
+  }
+  #smooth-wrapper main.contents_wrap .main.m1 .building_section {
+    height: var(--vessel-height);
+  }
+  #smooth-wrapper main.contents_wrap .main.m1 .building_section .bs_mask {
+    width: var(--vessel-width);
+    height: var(--vessel-height);
+    margin-inline: auto;
+  }
+  #smooth-wrapper main.contents_wrap .main.m1 .building_section .video-mobile-vessel img,
+  .video-mobile-turn {
+    display: block;
+    width: 100%;
+    height: var(--vessel-height);
+    object-fit: cover;
+  }
+  #smooth-wrapper main/* Prepaint the white LED fades. The original rounded ends, overlap and flicker use these same elements. */
+.contents_wrap .main.m1 .led_section .led_item :is(.led_l, .led_b) {
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAEACAYAAAByPhyYAAAAKUlEQVR42mP4//9/JxMDAwMDEwMDw3/yWP9HDRg1gBoGjIbGqAH0NQAA/EeN/NqdsTIAAAAASUVORK5CYII=") center / 100% 100% no-repeat;
+}
+.contents_wrap .main.m1 .led_section .led_item .led_shadow {
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAEACAYAAAByPhyYAAAAKklEQVR42mP4//+/DxMDAwMDnPiPysUm9n8o6BiyDh+5OkYDZzTK6KsDAEZ2UPz81rHtAAAAAElFTkSuQmCC") center / 100% 100% no-repeat;
+}
+.contents_wrap .main.m1 .building_section::after {
+    display: none;
+  }
+  .video-mobile-vessel {
+    mask-image: linear-gradient(to bottom, transparent, black 2%, black 96%, transparent);
+  }
+  .video-mobile-turn, .video-mobile-turn-still {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .video-mobile-turn { opacity: 0; }
+  .video-mobile-turn.has-frame { opacity: 1; }
+  .video-mobile-turn-still[hidden] { display: none !important; }
+  .video-mobile-reading {
+    display: block;
+    position: relative;
+    padding: 0 22px 16px;
+    color: #121514;
+    font: 400 16px/1.5 Arial, sans-serif;
+  }
+  /* Reserve the native summary before hydration so the first poster lands exactly. */
+  .video-mobile-reading:empty::after { content: ""; display: block; height: 45px; }
+  .video-mobile-reading > img { display: none; }
+  .video-mobile-reading.is-static > img {
+    display: block;
+    width: var(--vessel-width);
+    height: auto;
+    margin: 0 auto;
+    mask-image: linear-gradient(161deg, black 64%, transparent 68%);
+  }
+  .video-mobile-reading details { max-width: 48ch; margin: auto; }
+  .video-mobile-reading summary {
+    width: fit-content;
+    padding: 12px 0;
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .video-mobile-reading summary:focus-visible { outline: 2px solid currentColor; }
+  .video-mobile-reading h3 { margin: 18px 0 2px; font-size: 18px; }
+  .video-mobile-reading p { margin: 0 0 12px; }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  #smooth-wrapper main.contents_wrap .main.m1 .building_section {
+    height: calc(var(--vessel-height) + 60svh + 3000px);
+  }
+  #smooth-wrapper main.contents_wrap .main.m1 .building_section .bs_mask {
+    position: sticky;
+    top: calc((100svh - var(--vessel-height)) / 2);
+  }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .video-mobile-reading:empty::before {
+    content: "";
+    display: block;
+    width: var(--vessel-width);
+    aspect-ratio: 900 / 1024;
+  }
+}

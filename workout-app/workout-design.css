@@ -1,0 +1,320 @@
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.marquee--inner{animation:none!important}#app{transform:none!important}html.no-scroll,html.no-scroll body{overflow:auto!important}}
+
+/* The opening strip is static on both touch and desktop. */
+.fitness-static-grid{display:grid;grid-template-columns:2.04fr 1fr;gap:3vw;padding:0 3.2vw;width:100%;cursor:auto}
+.fitness-feature{min-width:0}
+.fitness-feature-image{display:block;width:100%;aspect-ratio:2.5;object-fit:cover;border:1px solid #1b1b16;user-select:none;-webkit-user-drag:none}
+.fitness-feature .item-title{margin:1vw 0 .7vw;padding:0;font-size:2vw;line-height:1.1;font-weight:400}
+.fitness-feature .item-desc{margin:0;line-height:1.15}
+.fitness-static .headline.m{width:auto;margin:0;padding:2vw;align-self:stretch}
+@media(max-width:767px){.fitness-static-grid{grid-template-columns:1fr;gap:6vw;padding:0 4vw}.fitness-static .headline.m{grid-row:1;align-items:center;text-align:center}.fitness-static .head-desc{text-align:center}.fitness-feature .item-title{margin-top:3vw;font-size:6vw}}
+
+/* Keep the original text metrics as the layout source. */
+@font-face{font-family:WorkoutStencil;src:local("Stencil");font-display:swap}
+.stencil-frame{position:relative;display:inline-block;max-width:100%}
+.stencil-source{opacity:0}
+.stencil-display{position:absolute;left:0;top:0;white-space:pre;font-family:WorkoutStencil,serif;font-weight:400;transform-origin:left center;pointer-events:none}
+.fitness-static .head-title .stencil-frame{transform:scaleX(1.18);transform-origin:center}
+
+/* Two-column problem statement. */
+.workout-problem-title{font-family:WorkoutStencil,serif;text-transform:uppercase;font-size:5.5vw;line-height:1.1;letter-spacing:-.04em;padding:0 0 1.3vw;margin:0;border-bottom:1px solid #1b1b1680;font-weight:900}
+.workout-prototype.h-inner.set2{height:auto;aspect-ratio:787/1706;background:transparent;display:block;overflow:hidden;border:0}
+.workout-prototype img{display:block;width:100%;height:auto;flex:0 0 25%;max-width:25%}.workout-prototype:focus-visible{outline:2px solid #a3221d;outline-offset:3px}.workout-scroll-hint{font:10px/1.4 Arial,sans-serif;letter-spacing:.08em;margin:10px 0 0}
+.workout-poster img{display:block;width:100%;height:100%;object-fit:cover}
+.workout-origin{font-family:"Editorial New",serif;font-size:1.5vw;line-height:1.35;letter-spacing:0;margin:1vw 0 0}
+
+
+
+
+@media(max-width:767px){.workout-problem-title{font-size:11vw}.workout-origin{font-size:4vw;margin-top:5vw}}
+
+/* Drop caps continue into the research section. */
+
+    .has-dropcap {
+        font-size: 2.25vw;
+        line-height: 2.7vw;
+        text-align: left;
+    }
+
+    .has-dropcap:first-letter {
+        font-family: "Canopee", sans-serif;
+        font-feature-settings: "ss03";
+        float: left;
+        font-size: 7vw;
+        line-height: 5vw;
+        margin: .7vw 1vw 1vw 0vw;
+        background-color: #1b1b16;
+        color: #efd599;
+        padding: .75vw .4vw .5vw .5vw;
+
+    }
+
+     @media (max-width: 479px) {
+        .has-dropcap {
+            font-size: 6vw;
+            line-height: 7.5vw;
+            text-align: left;
+            letter-spacing: -0.02em;
+        }
+
+        .has-dropcap:first-letter {
+            font-family: "Canopee", sans-serif;
+            font-feature-settings: "ss03";
+            float: left;
+            font-size: 20vw;
+            line-height: 17vw;
+            margin: 1vw 2vw 1vw 0vw;
+            background-color: #1b1b16;
+            color: #efd599;
+            padding: 1.5vw .8vw .5vw 1vw;
+
+        }
+    }
+
+.workout-screen-track{display:flex;width:400%;animation:workout-pages 18s cubic-bezier(.65,0,.35,1) infinite;will-change:transform}
+@keyframes workout-pages{0%,27%{transform:translateX(0)}33.333%,60%{transform:translateX(-25%)}66.666%,93%{transform:translateX(-50%)}100%{transform:translateX(-75%)}}
+.workout-slide-controls{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font:9px/1.4 Arial,sans-serif;letter-spacing:.06em}
+.workout-slide-pause{border:0;border-bottom:1px solid currentColor;padding:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.workout-prototype.is-paused .workout-screen-track{animation-play-state:paused}
+.workout-problem.w-clearfix{display:flex;flex-direction:column}
+.workout-question.h-desc{flex:1;display:flex;flex-direction:column;justify-content:space-around;width:100%;margin-top:2.5vw}
+.workout-question .h-head{white-space:nowrap;border-bottom:1px solid #1b1b1640;letter-spacing:-.05em}
+.workout-question .stencil-frame{max-width:none}
+@media(max-width:767px){.workout-origin{font-size:4vw}.workout-question.h-desc{gap:3vw}.workout-slide-controls{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.workout-screen-track{animation:none}.workout-slide-pause{display:none}}
+
+.workout-emphasis{color:#d84428}
+
+.research-banner .h-block{width:75%;height:26vw;background:#1b1b16;color:#efd599;flex-direction:column;justify-content:center;padding:1.2vw 1.5vw;box-sizing:border-box}
+.research-title-line.h-head.ex{width:100%;font-size:11.5vw;line-height:9vw;padding:1vw 0;white-space:nowrap;letter-spacing:-.05em}
+.research-banner .stamp-w{top:0}
+
+.research-banner .postage{height:26vw;object-fit:contain;mix-blend-mode:multiply}
+
+.workout-interviews .head-title{font-size:2.8vw;line-height:1.15;white-space:nowrap;letter-spacing:-.03em;margin:0;padding:0;text-align:left}
+.workout-interviews .head-wrap{cursor:default;margin:0 0 1.2vw}
+.interview-card .item-title{font-size:1.8vw;line-height:1.15;margin:0}
+.workout-interviews .s-grid{cursor:auto}
+.interview-card .item-img img{width:100%;height:100%;object-fit:cover;transform:none!important}
+@media(max-width:767px){.workout-interviews .head-title{font-size:6vw}.interview-card .item-title{font-size:4.5vw}}
+
+.interview-pains .h-head{white-space:nowrap}
+.interview-pains .h-head .stencil-frame{max-width:none}
+.interview-note{font:12px/1.4 Arial,sans-serif;margin:1.5vw 0;color:#555044}
+.interview-pain-list{padding-left:2vw;margin:0;font-family:"Editorial New",serif;font-size:1.9vw;line-height:1.25}
+.interview-pain-list li{padding-left:.5vw;margin:0 0 1.5vw}
+.interview-pain-list li::marker{color:#d84428;font-weight:bold}
+.interview-experience{font:11px/1.4 Arial,sans-serif;letter-spacing:.04em}
+.interview-pain-list p{margin:.4vw 0 0}
+.interview-pains .cta-text.work{font-size:3.8vw}
+@media(max-width:767px){.interview-pain-list{font-size:4.5vw;padding-left:5vw}.interview-pain-list li{margin-bottom:4vw}.interview-pains .cta-text.work{font-size:8vw}}
+.interview-pains.h-col.right{position:relative}
+
+/* A realistic push button on the existing paper surface. */
+.prototype-switch{display:flex;align-items:center;gap:1.5vw;min-height:12vw;margin-top:2vw;padding:.7vw 0;box-sizing:border-box;color:#1b1b16;text-decoration:none}
+.prototype-switch-knob{display:block;flex:0 0 9vw;width:9vw;height:9vw;object-fit:contain;filter:drop-shadow(0 3px 2px #1b1b1630);transition:transform .12s,filter .12s}
+.prototype-switch-label{font-family:WorkoutStencil,Canopee,serif;font-size:2.55vw;line-height:1.2;letter-spacing:-.045em}
+.prototype-switch:hover .prototype-switch-knob{filter:brightness(1.06) drop-shadow(0 3px 2px #1b1b1630)}
+.prototype-switch:active .prototype-switch-knob{transform:translateY(2px) scale(.98)}
+.prototype-switch:focus-visible{outline:3px solid #d84428;outline-offset:6px}
+@media(max-width:767px){.prototype-switch{min-height:26vw;gap:4vw}.prototype-switch-knob{flex-basis:20vw;width:20vw;height:20vw}.prototype-switch-label{font-size:5.5vw}}
+@media(prefers-reduced-motion:reduce){.prototype-switch-knob{transition:none}}
+
+.workout-interviews .head-wrap{width:100%;margin:0 0 1.8vw}
+.workout-interviews .head-title{width:100%;font-size:3.7vw;line-height:1.05;letter-spacing:-.03em}
+.workout-interviews .head-title .stencil-frame{max-width:none}
+.workout-interviews .head-desc.left{font-size:2.35vw;line-height:1.2;letter-spacing:-.035em}
+.fitness-mind.h-inner.set3{height:auto;aspect-ratio:1;flex:none}
+.fitness-mind .h-img.set3{width:100%;height:100%;object-fit:cover}
+.interview-experience{display:inline-block;vertical-align:middle;color:#b53622;border:3px double currentColor;padding:.28em .55em;font-family:WorkoutStencil,Canopee,serif;font-size:clamp(12px,1.25vw,22px);line-height:1.1;letter-spacing:.025em;transform:rotate(-3deg);box-shadow:inset 0 0 0 1px #b5362225;opacity:.9}
+.interview-pain-list li:nth-child(2) .interview-experience{transform:rotate(2deg)}
+.interview-pain-list p{margin:.85vw 0 0}
+@media(max-width:767px){.workout-interviews .head-title{font-size:7vw}.workout-interviews .head-desc.left{font-size:5vw}.interview-experience{font-size:14px}.interview-pain-list p{margin-top:3vw}}
+
+.workout-interviews .head-wrap{width:calc(100% - 1.5vw)}
+.interview-section>.h-col.left{justify-content:flex-start}
+
+.workout-survey.h-item.awards{display:block;padding:2.4vw 0 1.4vw}
+.survey-viewport{overflow:hidden;border-top:1px solid #1b1b1640;border-bottom:1px solid #1b1b1640}
+.survey-track{display:grid;width:100%;min-height:16vw;align-items:center}
+.survey-track>.survey-group,.survey-track>.survey-relevance{grid-area:1/1;animation:survey-pages 12s cubic-bezier(.22,1,.36,1) infinite both}
+.survey-track>.survey-relevance{animation-delay:-6s}
+.survey-group{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2vw;width:100%;box-sizing:border-box;padding:2vw 2vw 2vw 0}
+.survey-stat{display:flex;align-items:center;justify-content:space-between;gap:.7vw;min-width:0}
+.survey-copy{min-width:0}.survey-copy>span{font-family:"Editorial New",serif;font-size:1.25vw;line-height:1.2;display:block}
+.survey-copy h3{font-family:WorkoutStencil,serif;font-size:1.75vw;line-height:1.1;margin:.35vw 0 0;letter-spacing:-.04em}
+.survey-number{display:block;flex-shrink:0;color:#b53622;font-family:WorkoutStencil,serif;font-weight:400;font-size:5.2vw;line-height:1;padding:.2vw 0;mask-image:url("assets/ink-grain.svg");mask-size:120px 96px;mask-repeat:repeat}
+.survey-number span{font-size:.45em;vertical-align:middle}
+.survey-pause{display:flex;align-items:center;justify-content:flex-end;gap:6px;font:10px/1.4 Arial,sans-serif;margin:10px 0;cursor:pointer}.survey-pause input{accent-color:#b53622}
+.survey-carousel:has(input:checked) .survey-track>*,.survey-viewport:hover .survey-track>*,.survey-viewport:focus .survey-track>*{animation-play-state:paused}
+@keyframes survey-pages{0%,44%{transform:translateY(0);opacity:1;visibility:visible}48%{transform:translateY(-115%);opacity:0;visibility:hidden}49%,98%{transform:translateY(115%);opacity:0;visibility:hidden}100%{transform:translateY(0);opacity:1;visibility:visible}}
+.survey-relevance{margin:0;padding:2vw 0;display:grid;grid-template-columns:1fr 2fr;gap:4vw}
+.survey-relevance h3{font-family:WorkoutStencil,serif;font-size:2.6vw;line-height:1.1;margin:0}.survey-relevance p{font-family:"Editorial New",serif;font-size:2.1vw;line-height:1.3;margin:0}
+.survey-source{font:11px/1.5 Arial,sans-serif;color:#514b3b;margin:0}.survey-source a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:767px){.survey-track{min-height:52vw}.survey-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw;padding:4vw 0}.survey-copy>span{font-size:2.5vw}.survey-copy h3{font-size:3.5vw}.survey-number{font-size:9vw}.survey-relevance{grid-template-columns:1fr;gap:3vw;padding:6vw 0}.survey-relevance h3{font-size:6vw}.survey-relevance p{font-size:4.5vw}.survey-source{font-size:10px}.workout-survey.h-item.awards{padding:4vw 0}}
+@media(prefers-reduced-motion:reduce){.survey-track{display:block}.survey-track>.survey-group,.survey-track>.survey-relevance{animation:none;opacity:1;visibility:visible;transform:none}.survey-pause{display:none}}
+
+.interview-pain-list .interview-experience{font-size:1.2em;vertical-align:baseline;border:0;padding:.1em 0;box-shadow:none;transform:none;mask-image:url("assets/ink-grain.svg");mask-size:120px 96px;mask-repeat:repeat}
+.interview-pain-list li:nth-child(2) .interview-experience{transform:none}
+.visual-direction .visual-fit{min-width:0}.visual-direction .m-head.sub{width:100%}.visual-direction .direction-word{flex:1;width:68%}.visual-fit .stencil-frame{max-width:none}
+.visual-direction .h-inner .h-img.set4,.visual-direction .h-inner .h-img.set5{width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;transform:none;mix-blend-mode:normal}
+.visual-direction .h-inner .h-img.hat{object-position:center top}
+.personal-reflection.h-row{display:flex;align-items:center}
+.personal-reflection .h-block.sub{min-width:0;width:66%;flex:0 0 66%;box-sizing:border-box}
+.personal-reflection .reflection-title{width:100%;box-sizing:border-box;font-size:22vw;line-height:1.1}
+.personal-reflection .h-description{width:34%;flex:0 0 34%;box-sizing:border-box}
+.personal-reflection .txt{font-size:1.55vw;line-height:1.25}
+.personal-reflection .txt p{margin:0 0 .8em}
+.personal-reflection .txt p:last-child{margin-bottom:0}
+.personal-reflection .reflection-lead{font-weight:600}
+@media(max-width:767px){.personal-reflection .h-block.sub,.personal-reflection .h-description{width:100%;flex-basis:auto}.personal-reflection .txt{font-size:5vw;line-height:1.3}.personal-reflection .reflection-title{font-size:31vw}}
+
+/* Leather process cards keep the original expanding, overlapping interaction. */
+.leather-notes{--leather:linear-gradient(#29140688,#29140688),url("assets/leather-cognac.webp");padding:1.5vw 0 2vw}
+.leather-guide{display:flex;justify-content:space-between;gap:1em;font:12px/1.4 Arial,sans-serif;letter-spacing:.08em;margin:0 0 1.4vw}
+.leather-guide span{letter-spacing:0}
+.leather-notes .aw-block-w{align-items:flex-start}
+.leather-notes .aw-block{height:auto;min-height:0;padding:0;border:0;background:transparent!important;box-shadow:none;cursor:default}
+.leather-surface{position:relative;box-sizing:border-box;background:var(--leather);background-size:auto,520px;color:#fff0cd;border:2px solid #352011;border-radius:18px;box-shadow:inset 0 1px 2px #ffe3b675,inset 0 0 18px #23100470,-5px 6px 10px #37200a45;text-shadow:0 1px 1px #211005}
+.leather-surface::before{content:"";position:absolute;inset:12px;border-radius:10px;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect x='1.5' y='1.5' width='99%25' height='99%25' rx='10' fill='none' stroke='%23d9b582' stroke-opacity='.8' stroke-width='2.5' stroke-dasharray='12 10' stroke-linecap='round'/%3E%3C/svg%3E")}
+.leather-notes .aw-content{min-height:27vw;height:auto;padding:2.2vw 2.5vw 2.8vw;gap:1.3vw}
+.leather-copy{font-family:"Editorial New",serif;font-size:clamp(17px,1.55vw,32px);line-height:1.26;letter-spacing:-.02em}
+.leather-copy p{margin:0 0 .75em}.leather-copy p:last-child{margin-bottom:0}
+.leather-copy .leather-kicker{font:clamp(10px,.72vw,15px)/1.4 Arial,sans-serif;letter-spacing:.12em;margin-bottom:1.7em;color:#e0bd8c;text-shadow:0 1px #241307}
+.leather-notes .aw-infos.center.h{position:static;margin:0;align-items:center;gap:1vw}
+.leather-notes .aw-info{margin:0;min-width:0}
+.leather-notes .aw-name{font-family:WorkoutStencil,serif;font-size:clamp(22px,1.8vw,38px);line-height:1.08;letter-spacing:-.035em;margin:0 0 .3em;color:#fff0cd;text-wrap:balance}
+.leather-notes .aw-role{font-family:"Editorial New",serif;font-size:clamp(13px,1.1vw,23px);line-height:1.2;margin:0;color:#ead0aa}
+.metal-stud,.strap-stud{display:inline-block;position:relative;flex:none;width:2.8vw;height:2.8vw;min-width:34px;min-height:34px;border:1px solid #302a20;border-radius:50%;background:radial-gradient(ellipse at 32% 22%,#fff9da80,transparent 45%),repeating-conic-gradient(from 15deg,#776f60 0deg,#d4caba 28deg,#8a8273 56deg,#ded4c0 78deg,#70685b 105deg);box-shadow:inset 0 0 0 2px #b5ac9a,inset 0 0 0 4px #484437,0 3px 4px #170c09b3}
+.metal-stud::after,.strap-stud::after{content:"";position:absolute;inset:18%;border-radius:50%;border:1px solid #534c3d;background:linear-gradient(145deg,#ece0c5,#9d937f 48%,#c5b99e);box-shadow:inset 1px 1px 2px #fff9de80,inset -1px -1px 3px #443c32}
+.leather-more{position:relative;margin-top:-18px}
+.leather-more summary{position:relative;z-index:1;list-style:none;display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:88%;min-height:48px;margin:0 auto;padding:10px 18px;border:1px solid #30180d;border-radius:6px;background-image:linear-gradient(#35180990,#35180990),url("assets/leather-cognac.webp");background-size:auto,300px;color:#fff0cd;box-shadow:inset 0 0 0 4px #704728,inset 0 0 0 5px #cfaa705e,0 3px 5px #2a170d80;font:clamp(9px,.7vw,14px)/1.3 Arial,sans-serif;letter-spacing:.05em;cursor:pointer}
+.leather-more summary::-webkit-details-marker{display:none}
+.leather-more summary:hover{filter:brightness(1.12)}
+.leather-more summary:focus-visible,.leather-notes .aw-block:focus-visible{outline:3px solid #b93822;outline-offset:5px}
+.leather-notes .aw-block:focus-within{z-index:5}
+.strap-stud{width:19px;height:19px;min-width:19px;min-height:19px}
+.strap-toggle::after{content:"+";font-size:20px}
+.leather-more[open] .strap-toggle::after{content:"−"}
+.leather-extension{margin-top:-15px;padding:3.4vw 2.7vw 2.7vw;font:clamp(17px,1.45vw,30px)/1.35 "Editorial New",serif;letter-spacing:-.01em}
+.leather-extension h4{font-family:WorkoutStencil,serif;font-size:clamp(20px,1.65vw,34px);line-height:1.15;text-transform:uppercase;margin:1.3em 0 .65em;color:#fff0cd}
+.leather-extension h4:first-child{margin-top:0}
+.leather-extension p{margin:0 0 .85em}
+.leather-extension ul{padding-left:1em;margin:0}
+.leather-extension li{margin-bottom:.8em}
+.leather-extension .leather-note{font:clamp(12px,.9vw,18px)/1.5 Arial,sans-serif;color:#ead0aa;border-top:1px solid #c49d6460;padding-top:1em;margin-top:1em}
+.scope-list{margin:0}.scope-list>div{padding:.7em 0;border-bottom:1px solid #c49d6450}.scope-list dt{font-weight:bold}.scope-list dd{margin:.3em 0 0}
+@media(max-width:767px){.leather-guide{display:block;font-size:10px;margin:0 0 20px}.leather-guide span{display:block;margin-top:6px}.leather-notes .aw-block-w{margin-top:0;gap:28px}.leather-notes .aw-block{display:flex;width:100%;height:auto;margin:0;transform:none!important}.leather-notes .aw-content{min-height:350px;padding:30px 26px 40px;gap:25px}.leather-copy{font-size:23px}.leather-notes .aw-infos.center.h{gap:14px}.leather-notes .aw-name{font-size:26px}.leather-notes .aw-role{font-size:16px}.leather-extension{padding:42px 26px 26px;font-size:20px}.leather-extension h4{font-size:23px}.leather-more summary{font-size:10px}.leather-extension .leather-note{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.leather-notes .aw-block-w{flex-wrap:wrap;gap:20px}.leather-notes .aw-block{width:calc(50% - 10px);transform:none!important}.leather-notes .aw-content{min-height:420px}}
+@media(max-width:767px) and (prefers-reduced-motion:reduce){.leather-notes .aw-block{width:100%}}
+
+/* The seven content cards share a slow-out expansion. */
+.leather-notes .aw-block-w{display:flex;width:100%;gap:0;align-items:flex-start}
+.leather-notes .leather-card{flex:1 1 0;width:0;min-width:0;overflow:hidden;transform:none!important;border-radius:18px;transition:flex-grow 1s cubic-bezier(.16,1,.3,1),flex-basis 1s cubic-bezier(.16,1,.3,1);padding-bottom:7px}
+.leather-notes .leather-card:last-child{flex:0 0 40vw}
+.leather-notes .leather-card .aw-content,.leather-notes .leather-card .leather-more{width:40vw}
+.leather-notes .aw-block-w:has(>.leather-card:hover)>.leather-card,.leather-notes .aw-block-w:has(>.leather-card:focus-within)>.leather-card{flex:1 1 0}
+.leather-notes .aw-block-w:has(>.leather-card:hover)>.leather-card:hover,.leather-notes .aw-block-w:not(:has(>.leather-card:hover))>.leather-card:focus-within{flex:0 0 40vw}
+@media(max-width:767px){.leather-notes .aw-block-w{gap:28px}.leather-notes .aw-block-w>.leather-card,.leather-notes .leather-card .aw-content,.leather-notes .leather-card .leather-more{width:100%;flex:none!important}.leather-notes .leather-card{overflow:visible}}
+@media(prefers-reduced-motion:reduce){.leather-notes .aw-block-w{gap:20px}.leather-notes .aw-block-w>.leather-card{flex:none!important;width:calc(50% - 10px);transition:none}.leather-notes .leather-card .aw-content,.leather-notes .leather-card .leather-more{width:100%}}
+@media(max-width:767px) and (prefers-reduced-motion:reduce){.leather-notes .aw-block-w>.leather-card{width:100%}}
+.leather-notes .metal-stud,.leather-notes .strap-stud{background:url("assets/soviet-coin-button.webp") center/contain no-repeat;border:0;box-shadow:none;filter:drop-shadow(0 2px 1px #160b0790)}
+.leather-notes .metal-stud::after,.leather-notes .strap-stud::after{display:none}
+
+.leather-reader:empty{display:none}
+.leather-reader{position:relative;margin-top:22px;width:100%;min-width:0}
+.leather-reader>.leather-extension{width:100%;margin:0;padding:40px clamp(28px,4vw,80px);box-sizing:border-box}
+.leather-reader .leather-extension>p,.leather-reader .leather-extension>ul{max-width:76ch}
+.leather-reader .scope-list>div{display:grid;grid-template-columns:minmax(180px,1fr) 2fr;gap:2vw}
+.leather-reader .scope-list dd{margin:0}
+@media(max-width:767px){.leather-reader{margin-top:18px}.leather-reader>.leather-extension{padding:32px 26px}.leather-reader .scope-list>div{display:block}.leather-reader .scope-list dd{margin-top:.4em}}
+
+/* Project identity and section navigation. */
+.workout-nav .nav-inner{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center;padding:0 2vw;background:var(--paper-texture),#efd599;min-height:74px}
+.workout-nav a{color:#1b1b16;text-decoration:none}
+.workout-owner{justify-self:start;font:20px/1.1 "Editorial New",serif}
+.workout-brand{font:28px/1 WorkoutStencil,serif;letter-spacing:-.04em}
+.workout-nav-links{justify-self:end;display:flex;align-items:center;gap:clamp(12px,1.25vw,24px)}
+.workout-nav-links a{font:12px/1.3 Arial,sans-serif;padding:9px 0;border-bottom:1px solid transparent}
+.workout-nav-links a:hover,.workout-nav-links a[aria-current]{color:#a42e20;border-color:currentColor}
+.workout-nav a:focus-visible,.workout-footer a:focus-visible{outline:2px solid #a42e20;outline-offset:5px}
+.case-anchor{display:block;position:absolute;scroll-margin-top:100px}
+.workout-footer{display:flex;justify-content:space-between;gap:20px;align-items:center;border-top:1px solid #1b1b1666;margin:2vw;padding:26px 0;font:14px/1.4 Arial,sans-serif}
+.workout-footer a{color:inherit;text-decoration:none}.workout-footer a:hover{color:#a42e20}
+@media(max-width:1000px){.workout-nav .nav-inner{grid-template-columns:1fr auto;gap:10px;padding:14px 3vw}.workout-brand{justify-self:end}.workout-nav-links{grid-column:1/-1;justify-self:stretch;justify-content:space-between}.workout-owner{font-size:19px}.workout-brand{font-size:25px}.workout-nav-links a{font-size:11px}.workout-footer{font-size:12px;flex-wrap:wrap}.workout-footer span{order:3;flex-basis:100%}}
+
+.workout-nav{position:fixed!important;top:0;left:0;margin:0!important;transform:none!important}.workout-nav .nav-inner{height:auto}
+.workout-nav .nav-inner{background-color:#efd599;background-image:var(--paper-texture,none)}
+.workout-nav .nav-inner{background-image:linear-gradient(#efd599b3,#efd599b3),url("assets/910a4fce28dd.jpg")}
+
+/* Keep the first frame hidden; the loader timeline reveals navigation last. */
+@media(min-width:992px){.w-mod-js .workout-nav{display:none;opacity:0}}
+@media(prefers-reduced-motion:reduce){.w-mod-js .workout-nav{display:block!important;opacity:1!important}}
+
+/* Opening strip: project title on the left, supporting illustration on the right. */
+.fitness-static .headline.m{min-width:0;align-items:stretch;justify-content:space-between;text-align:left;border:0;border-right:1px solid #1b1b1640;padding:0 3vw 0 0}
+.fitness-static .head-title{width:100%;font-family:Canopee,serif;font-size:17vw;line-height:.78;letter-spacing:-.045em;white-space:nowrap}
+.fitness-static .head-title .stencil-frame{display:block;width:100%;overflow:hidden;transform:none}
+.fitness-static .head-desc{text-align:left;font-size:3vw;line-height:1.1;margin-top:.7vw}
+@media(max-width:767px){
+ .sidebar.init.fitness-static{display:flex;padding:140px 0 0}
+ .fitness-static .headline.m{border:0;border-bottom:1px solid #1b1b1640;padding:0 0 6vw}
+ .fitness-static .head-title{font-size:25vw}
+ .fitness-static .head-desc{font-size:6vw;margin-top:3vw}
+ .fitness-static .fitness-feature .item-desc{font-size:4.5vw;line-height:1.25}
+}
+
+/* Interview spread: a narrow findings column beside the illustration and context. */
+#workout-interviews.interview-editorial{display:grid;grid-template-columns:minmax(0,27fr) minmax(0,73fr);gap:3vw;align-items:start}
+.interview-editorial>.interview-pains.h-col.right{display:flex;flex-direction:column;width:auto;min-width:0;padding:0 2.2vw 0 0;border-right:1px solid #1b1b1666;align-self:stretch}
+.interview-editorial>.h-col.left{width:auto;min-width:0;height:auto;border:0;padding:0;margin:0;gap:2.5vw}
+.interview-editorial .interview-pains .block{margin:0}
+.interview-editorial .interview-pains .h-head{width:100%;font-size:4.8vw;line-height:1;letter-spacing:-.04em;margin:0;padding:0}
+.interview-editorial .interview-pains .divs{display:none}
+.interview-editorial .h-drop{margin-top:1.5vw}
+.interview-editorial .interview-note{font-size:clamp(10px,.85vw,14px);margin:0 0 2vw;line-height:1.45}
+.interview-editorial .interview-pain-list{font-size:clamp(18px,1.65vw,30px);line-height:1.25;padding-left:1.5vw}
+.interview-editorial .interview-pain-list li{padding-left:.25vw;margin-bottom:2vw}
+.interview-editorial .interview-experience{font-size:1.06em}
+.interview-editorial .prototype-switch{margin-top:auto;gap:.8vw;min-height:8vw;padding-top:2vw}
+.interview-editorial .prototype-switch-knob{width:6.5vw;height:6.5vw;flex-basis:6.5vw}
+.interview-editorial .prototype-switch-label{font-size:1.8vw}
+.interview-editorial .fitness-mind.h-inner.set3{display:block;width:100%;height:auto;aspect-ratio:1;margin:0;overflow:hidden}
+.interview-editorial .fitness-mind .h-img.set3{display:block;position:static;width:100%;height:100%;object-fit:contain}
+.interview-editorial .workout-interviews{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:2.2vw;margin:0;padding-top:2.2vw;border-top:1px solid #1b1b1666}
+.interview-editorial .headline.set3{min-width:0;width:auto;margin:0;padding:0}
+.interview-editorial .workout-interviews .head-wrap{width:100%;margin:0 0 1.5vw}
+.interview-editorial .workout-interviews .head-title{font-size:3.3vw}
+.interview-editorial .workout-interviews .head-desc.left{font-size:2.1vw;line-height:1.2}
+.interview-editorial .h-info-col{min-width:0;margin:0;padding:0 0 0 2.2vw;border-left:1px solid #1b1b1640}
+.interview-editorial .s-grid,.interview-editorial .s-block{width:100%;height:auto;margin:0}
+.interview-editorial .item.l{width:100%;margin:0}
+.interview-editorial .interview-card .item-title{font-size:1.6vw;line-height:1.15}
+.interview-editorial .interview-card .item-desc{font-size:1.45vw;line-height:1.25}
+@media(max-width:767px){
+ #workout-interviews.interview-editorial{grid-template-columns:minmax(0,1fr);gap:7vw}
+ .interview-editorial>.interview-pains.h-col.right{width:100%;padding:0 0 6vw;border-right:0;border-bottom:1px solid #1b1b1666}
+ .interview-editorial .interview-pains .h-head{font-size:13vw;line-height:.95}
+ .interview-editorial .h-drop{margin-top:5vw}
+ .interview-editorial .interview-note{font-size:11px;margin-bottom:5vw}
+ .interview-editorial .interview-pain-list{font-size:20px;padding-left:6vw}
+ .interview-editorial .interview-pain-list li{margin-bottom:6vw}
+ .interview-editorial .prototype-switch{min-height:0;margin-top:0;padding-top:0;gap:4vw}
+ .interview-editorial .prototype-switch-knob{width:18vw;height:18vw;flex-basis:18vw}
+ .interview-editorial .prototype-switch-label{font-size:5.5vw}
+ .interview-editorial>.h-col.left{gap:6vw}
+ .interview-editorial .workout-interviews{grid-template-columns:minmax(0,1fr);gap:6vw;padding-top:6vw}
+ .interview-editorial .workout-interviews .head-title{font-size:8vw}
+ .interview-editorial .workout-interviews .head-desc.left{font-size:6vw;margin-top:3vw}
+ .interview-editorial .h-info-col{padding:0;border:0}
+ .interview-editorial .interview-card .item-title{font-size:6vw}
+ .interview-editorial .interview-card .item-desc{font-size:5vw;line-height:1.3}
+}
+
+/* Distribute the findings through the tall desktop column, including wide screens. */
+@media(min-width:768px){
+ .interview-editorial .h-drop{display:flex;flex-direction:column;flex:1}
+ .interview-editorial .interview-pain-list{display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:2vw;font-size:max(20px,2.05vw);line-height:1.25}
+ .interview-editorial .interview-pain-list li{margin:0;padding-top:1.3vw;border-top:1px solid #1b1b1640}
+ .interview-editorial .prototype-switch{flex-shrink:0;margin-top:2vw}
+}

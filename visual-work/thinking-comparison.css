@@ -1,0 +1,45 @@
+/* Local comparison treatment; the title track and 3D geometry keep their dimensions. */
+.contents_wrap .main.m2 .thinking-comparison {
+  position: relative; flex: none; width: 40vw; aspect-ratio: 630 / 269;
+  --compare-position: 50%; user-select: none; -webkit-user-select: none;
+}
+.thinking-comparison__panel { position: absolute; inset: 8% 3.5%; border-radius: 999px; overflow: hidden; }
+.thinking-comparison__design, .thinking-comparison__thinking { position: absolute; inset: 0; display: flex; align-items: center; }
+.thinking-comparison__design { background: #003c96; color: #d9cab7; justify-content: flex-end; }
+.thinking-comparison__thinking { background: #d9cab7; color: #003c96; clip-path: inset(0 calc(100% - var(--compare-position)) 0 0); }
+.thinking-comparison__design > span, .thinking-comparison__thinking > span {
+  width: 100%; text-align: center; font: 600 clamp(20px, 2.7vw, 60px)/1 Arial, sans-serif;
+  letter-spacing: -.055em;
+}
+.thinking-comparison__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.thinking-comparison__ring text { fill: #181a18; font: 17px Arial, sans-serif; }
+.thinking-comparison__handle {
+  position: absolute; top: 0; bottom: 0; left: var(--compare-position); width: 44px;
+  transform: translateX(-50%); display: flex; align-items: center; justify-content: center;
+  cursor: ew-resize; touch-action: none; outline: none;
+}
+.thinking-comparison__handle::before { content: ''; position: absolute; top: 0; bottom: 0; width: 2px; background: #f9f7f2; }
+.thinking-comparison__handle > span {
+  position: relative; display: grid; place-items: center; width: 36px; height: 36px;
+  border: 1px solid #003c9633; border-radius: 50%; background: #f9f7f2; color: #003c96;
+  font: 21px/1 Arial, sans-serif; box-shadow: 0 2px 8px #15244326;
+}
+.thinking-comparison__handle:focus-visible > span { outline: 2px solid #003c96; outline-offset: 4px; }
+.thinking-comparison[data-dragging] .thinking-comparison__handle > span { box-shadow: 0 2px 12px #15244340; }
+/* The invisible project-stage background must pass through to this actual control. */
+.contents_wrap .m3_dice_section { pointer-events: none; }
+.contents_wrap .m3_dice_section .dice_item:is(.di2, .di3, .di4, .di5) { pointer-events: auto; }
+@media (min-width: 901px) {
+  .contents_wrap .main.m2 .row_section.rs2 .copy_section { position: relative; }
+  .contents_wrap .main.m2 .row_section.rs2 .main_desc:not(.diversity-description) { min-height: 198px; }
+  .contents_wrap .main.m2 .row_section.rs2 .copy_section > .diversity-description {
+    position: absolute; left: 98vw; bottom: calc(20vw + 5vh); margin: 0;
+    width: min(940px, 85vw); font: 20px/26px Arial, sans-serif; color: #181a18;
+  }
+}
+@media (max-width: 900px) {
+  #smooth-wrapper main.contents_wrap .main.m2 .thinking-comparison { width: 100%; aspect-ratio: 630 / 269; }
+  .thinking-comparison__design > span, .thinking-comparison__thinking > span { font-size: clamp(20px, 5.5vw, 34px); }
+  .thinking-comparison__ring text { font-size: 18px; }
+  #smooth-wrapper main.contents_wrap .main.m2 .row_section.rs2 .copy_section > .diversity-description { position: static; width: auto; margin-top: 26px; }
+}

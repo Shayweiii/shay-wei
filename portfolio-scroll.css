@@ -1,0 +1,19 @@
+html { scroll-behavior: auto !important; }
+.portfolio-scroll-content { display: flow-root; }
+
+/* Keep the original scroll and pin distances. The last 62px clear the parent return link. */
+@media (max-width: 600px), (max-height: 600px) and (pointer: coarse) {
+  .portfolio-scroll-content:has(> #app, > #main, > .main-w)::after {
+    content: "";
+    display: block;
+    position: sticky;
+    z-index: 10;
+    bottom: 0;
+    height: calc(50px + max(12px, env(safe-area-inset-bottom)));
+    background: var(--return-paper, #e2e2df);
+  }
+  .portfolio-scroll-content:has(> #app) { --return-paper: var(--paper-texture, none) #efd599; }
+  .portfolio-scroll-content:has(> .main-w) { --return-paper: #000; }
+  /* Let the full-bleed MUSE intro pass above the reading margin. */
+  .main-w > .section:first-child:has(.muse-stage) { position: relative; z-index: 11; }
+}

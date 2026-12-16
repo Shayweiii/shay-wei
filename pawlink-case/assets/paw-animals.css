@@ -1,0 +1,72 @@
+/* Original three-animal artwork, local ear/tail motion only. */
+.framer-1aqh4cu-container,.dot-art{background:transparent!important;isolation:isolate}
+.framer-1aqh4cu-container::before,.dot-art::before{content:"";position:absolute;inset:0;background:url("paw-animals-motion.svg?v=3") center/contain no-repeat;pointer-events:none}
+.paw-animal-surface{width:100%;height:100%}
+.paw-motion-paused .framer-1aqh4cu-container::before,.paw-motion-paused .dot-art::before{background-image:url("paw-animals-still.svg?v=3")}
+.paw-motion-toggle{position:absolute;left:20px;bottom:20px;z-index:5;border:1px solid #464d5340;border-radius:50%;width:38px;height:38px;padding:0;display:grid;place-items:center;background:#fff3e7cc;color:#464d53;cursor:pointer}
+.paw-motion-toggle svg{width:14px;height:14px;fill:currentColor}.paw-motion-toggle:focus-visible{outline:3px solid #464d53;outline-offset:4px}
+@media(max-width:767px){.framer-1aqh4cu-container::before,.dot-art::before{background-size:100% auto}.paw-motion-toggle{left:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){.framer-1aqh4cu-container::before,.dot-art::before{background-image:url("paw-animals-still.svg?v=3")}.paw-motion-toggle{display:none}}
+/* Keep the existing text entrance transforms; only change composition. */
+body:has(.framer-1of6yz6),body:has(.paw-hero),.framer-uDwkS.framer-72rtr7{background:#e2e2df!important;--paper:#e2e2df}
+.framer-1of6yz6,.paw-hero{isolation:isolate;height:calc(100dvh - var(--paw-hero-top,96px))!important;min-height:0!important;max-height:none!important;overflow:hidden!important}
+.framer-19r36p,.paw-hero h1{position:absolute!important;top:10%!important;left:0!important;right:auto!important;bottom:auto!important;width:70%!important;background:transparent!important;border-radius:0!important;padding:0!important;z-index:1!important}
+.framer-1ej0meb,.framer-yvxt6i{width:100%!important;overflow:visible!important}
+.framer-q819nd p,.paw-hero h1{color:#c14e3c!important}
+.framer-q819nd p{font-size:29cqw!important}
+.paw-hero h1{font-size:20vw!important;line-height:.95}
+.framer-18xt3vj,.dot-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;z-index:2!important;border-radius:0!important;pointer-events:none}
+.framer-1aqh4cu-container{height:100%!important;width:100%!important;min-height:0!important;max-height:none!important}
+.framer-1aqh4cu-container::before,.dot-art::before{background-size:100% auto!important}
+.framer-14eeve3,.paw-hero>p{position:absolute!important;top:auto!important;right:0!important;left:auto!important;bottom:24px!important;width:33%!important;background:transparent!important;border-radius:0!important;padding:0!important;z-index:3!important}
+.framer-15zhkiy,.framer-2tk2c4{width:100%!important;overflow:visible!important}
+.framer-34lkn8 p,.paw-hero>p{color:#c14e3c!important;text-align:left!important;font-size:clamp(38px,4.5vw,72px)!important;line-height:1.04!important}
+.framer-5ap4e6,.framer-1j37o5j,.framer-6k090l-container,.framer-1cnggfs,.framer-1cbpovc,.framer-v454w,.framer-1pa9dy6-container,.framer-1b4o43,.framer-14plmd6,.paw-hero h1::after,.paw-hero>p::before{display:none!important}
+.paw-motion-toggle{left:0;bottom:24px;background:transparent}
+@media(max-width:767px){
+ .framer-19r36p,.paw-hero h1{top:8%!important;width:100%!important}
+ .framer-q819nd p{font-size:29cqw!important}
+ .paw-hero h1{font-size:26vw!important}
+ .framer-18xt3vj,.dot-art{inset:0!important;width:100%!important;height:80%!important}
+ .framer-14eeve3,.paw-hero>p{top:auto!important;bottom:36px!important;width:70%!important}
+ .framer-34lkn8 p,.paw-hero>p{font-size:32px!important}
+ .paw-motion-toggle{left:0;bottom:22px}
+}
+
+/* One start signal: cat peek and rise 0–2.8s, companions 2.8–3.8s, text 3.8–4.85s. */
+.framer-1aqh4cu-container::before,.dot-art::before{display:none}
+.paw-entry-fallback .framer-1aqh4cu-container::before,.paw-entry-fallback .dot-art::before{display:block}
+.paw-animal-scene{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.framer-18xt3vj,.framer-19r36p,.framer-14eeve3,.framer-34lkn8,.framer-q819nd span{transform:none!important}
+.framer-18xt3vj,.framer-34lkn8,.framer-q819nd span{opacity:1!important}
+.framer-19r36p,.framer-14eeve3,.paw-hero h1,.paw-hero>p{visibility:hidden}
+.paw-enter-cat,.paw-enter-dog,.paw-enter-pup{opacity:0;transform-box:view-box}
+.paw-enter-cat{transform-origin:725px 685px}
+.paw-enter-dog{transform-origin:360px 610px}
+.paw-enter-pup{transform-origin:980px 590px}
+.paw-entry-ready .paw-enter-cat{animation:paw-cat-arrive 2.8s cubic-bezier(.65,0,.25,1) both}
+.paw-entry-ready .paw-enter-dog{animation:paw-dog-arrive .85s 2.8s both}
+.paw-entry-ready .paw-enter-pup{animation:paw-pup-arrive .85s 2.95s both}
+.paw-entry-ready .framer-19r36p,.paw-entry-ready h1{animation:paw-title-arrive 1.05s 3.8s cubic-bezier(.22,1,.36,1) both}
+.paw-entry-ready .framer-14eeve3,.paw-entry-ready.paw-hero>p{animation:paw-copy-arrive 1.05s 3.8s cubic-bezier(.22,1,.36,1) both}
+@keyframes paw-cat-arrive{
+ 0%{opacity:1;transform:translateY(var(--paw-start-y)) scale(var(--paw-peek-scale));animation-timing-function:cubic-bezier(.45,0,.2,1)}
+ 23%,41%{opacity:1;transform:translateY(var(--paw-peek-y)) scale(var(--paw-peek-scale));animation-timing-function:cubic-bezier(.65,0,.25,1)}
+ 100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes paw-dog-arrive{0%{opacity:0;transform:translate(260px,90px) scale(.7);animation-timing-function:cubic-bezier(.2,.7,.3,1)}55%{opacity:1;transform:translate(-18px,-60px) rotate(-6deg);animation-timing-function:ease-in}82%{opacity:1;transform:translate(0,8px) rotate(1deg);animation-timing-function:ease-out}100%{opacity:1;transform:none}}
+@keyframes paw-pup-arrive{0%{opacity:0;transform:translate(-230px,100px) scale(.7);animation-timing-function:cubic-bezier(.2,.7,.3,1)}55%{opacity:1;transform:translate(18px,-65px) rotate(6deg);animation-timing-function:ease-in}82%{opacity:1;transform:translate(0,8px) rotate(-1deg);animation-timing-function:ease-out}100%{opacity:1;transform:none}}
+@keyframes paw-title-arrive{from{visibility:visible;translate:-115% 0}to{visibility:visible;translate:0 0}}
+@keyframes paw-copy-arrive{from{visibility:visible;translate:140% 0}to{visibility:visible;translate:0 0}}
+.paw-motion-paused :is(.paw-enter-cat,.paw-enter-dog,.paw-enter-pup){animation-play-state:paused!important}
+.paw-copy-settled :is(.framer-19r36p,.framer-14eeve3,h1),.paw-copy-settled.paw-hero>p{animation:none!important;visibility:visible!important;opacity:1!important;translate:none!important}
+@media(prefers-reduced-motion:reduce){
+ .paw-enter-cat,.paw-enter-dog,.paw-enter-pup{opacity:1;animation:none!important}
+ .framer-19r36p,.framer-14eeve3,.paw-hero h1,.paw-hero>p{visibility:visible;animation:none!important;opacity:1!important}
+}
+
+/* Keep playback clear of the parent portfolio back link. */
+.paw-motion-toggle{left:0;right:auto;bottom:calc(80px + env(safe-area-inset-bottom, 0px))}
+
+/* The hero clips the entrance; inner image layers must not cut off the peek. */
+.framer-18xt3vj,.dot-art{overflow:visible!important}

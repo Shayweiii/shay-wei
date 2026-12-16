@@ -1,0 +1,239 @@
+<!doctype html>
+<html data-wf-page="workout-case" lang="en"><head><meta charset="utf-8"><title>Workout App — Shay Wei</title><meta content="A fitness assistance app concept by Shay Wei: training guidance, equipment, recording and lessons from prototype trials." name="description"><meta content="width=device-width, initial-scale=1" name="viewport"><link href="assets/84d05a95fae9.css?v=20261213-case" rel="stylesheet" type="text/css"><script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script><link href="assets/workout-icon.svg" rel="shortcut icon" type="image/x-icon"><link href="assets/workout-icon.svg" rel="apple-touch-icon"><link rel="stylesheet" href="../portfolio-scroll.css?v=20261216-clearance">
+<script defer src="../muse/assets/4d9dcc57724a.js"></script>
+<script defer src="../muse/assets/7ae77cbf1b23.js"></script>
+<script defer src="../assets/vendor/ScrollSmoother.min.js?v=20261022-scroll-4"></script>
+<script defer src="../portfolio-scroll.js?v=20261213-scroll2"></script>
+
+<style>
+    *,
+    *::after,
+    *::before {
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+    }
+
+    html {
+        background-color: #1b1b16;
+    }
+
+    body {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-font-smoothing: subpixel-antialiased;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        -webkit-overflow-scrolling: touch;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-scroll-chaining: none;
+        overscroll-behavior: none;
+    }
+
+    @media (min-width: 991px) {
+        * {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+    }
+
+    input,
+    textarea {
+        -webkit-user-select: text;
+        -moz-user-select: text;
+        -ms-user-select: text;
+        user-select: text;
+    }
+
+    ::-webkit-scrollbar {
+        -ms-overflow-style: none;
+        display: none;
+        overflow: -moz-scrollbars-none;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        -ms-overflow-style: -ms-autohiding-scrollbar;
+    }
+
+    .grid {
+        display: none;
+    }
+
+    .c-scrollbar_thumb {
+        margin: 3px;
+        width: 5px;
+        z-index: 99999;
+        background-color: #706548;
+    }
+
+    canvas {
+        height: 100% !important;
+        width: 100% !important;
+        position: absolute;
+        top: 0%;
+        bottom: 0%;
+        right: 0%;
+        left: 0%;
+        pointer-events: none;
+    }
+
+    .gl-canvas {
+        display: block;
+        pointer-events: none;
+        height: 100vh !important;
+        width: 100vw !important;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    .menu {
+        background-color: transparent !important;
+    }
+
+    .dg.ac {
+        z-index: 10000 !important;
+        pointer-events: none;
+    }
+
+    .dg.main.a {
+        float: left !important;
+        pointer-events: all;
+    }
+
+    @media (max-width: 1440px) {
+        .menu {
+            height: 100vh;
+            height: calc(var(--vh, 1vh) * 100);
+        }
+    }
+
+    .marquee {
+        will-change: transform;
+        -webkit-transform: translateZ(0px);
+        transform: translateZ(0px);
+    }
+
+    .nav.hide .nav-inner {
+        -webkit-transform: translateY(-100%);
+        -ms-transform: translateY(-100%);
+        transform: translateY(-100%);
+    }
+
+    .paper-background {
+        will-change: transform;
+    }
+
+    body:not(.index, .work-case) #app {
+        -webkit-transition: opacity 1s ease-out;
+        -o-transition: opacity 1s ease-out;
+        transition: opacity 1s ease-out;
+    }
+
+    body:not(.index, .work-case) #app:not(.appear) {
+        opacity: 0 !important;
+    }
+
+    .gl-canvas.below {
+        -webkit-transform: rotate(180deg);
+        -ms-transform: rotate(180deg);
+        transform: rotate(180deg);
+    }
+
+
+  #app{
+  	perspective: 2000px;
+    will-change: transform;
+  }
+</style><style>
+    .under {
+        text-underline-offset: 0.3vw;
+        text-decoration-thickness: .6vw;
+    }
+
+    .aw-desc,
+    .under {
+        text-decoration: underline;
+        text-underline-offset: .3vw;
+        text-decoration-thickness: .5px;
+        text-decoration-color: #0000007a;
+    }
+    
+    /* Menu Nav Active */ 
+
+    .m-active.index {
+        display: block;
+    }
+    
+    .m-active.work, 
+    .m-active.about {
+        display: none !important;
+    }
+
+    [data-gl-image] canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: block;
+    }
+
+    [data-gl-image] img {
+        display: block;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    html.no-scroll,
+    html.no-scroll body {
+        overflow: hidden;
+    }
+
+    html.no-scroll nav.nav {
+        transform: unset !important
+    }
+
+    #app>header [data-butter-slidable] {
+        transform: translateX(-62vw);
+    }
+</style><link rel="stylesheet" href="workout-design.css?v=20261123-media">
+<link rel="stylesheet" href="living-print.css?v=20261214-1">
+<script data-workout-living defer src="living-print.js?v=20261214-1"></script>
+<script defer src="visual-plates.js?v=20261214-1"></script>
+</head><body class="body index"><script src="../assets/portfolio-entry.js?v=20261126-tape"></script><div class="gl-canvas below w-embed"><canvas id="below-canvas"></canvas></div><div class="rotate"><div class="rotate-desc">Turn your phone upright<br>to read the Workout case study.</div></div><main id="app" data-w-id="workout-entry" class="app"><div class="paper-background"><div class="paper-mode w-embed"><style>
+	.paper-background {
+  	mix-blend-mode: multiply; 
+    pointer-events: none; 
+  }
+</style></div></div><div class="grid"><div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div><div class="hide-grid w-embed"><style>
+.grid {
+	pointer-events: none;
+}
+</style></div></div><header class="sidebar init fitness-static"><div class="fitness-static-grid"><div class="headline m"><div class="head-title visual-fit">WORKOUT APP</div><div class="head-desc">Fitness Assistance System</div></div><article class="fitness-feature"><img class="fitness-feature-image" src="assets/fitness-reps-no-text.webp" alt="Constructivist illustration of an athlete lifting a dumbbell" draggable="false"><h2 class="item-title">Make Every Rep Count!</h2><p class="item-desc">Keep track of your sets. Stay focused on your training.</p></article></div></header><div class="main h"><div class="h-grid"><div id="workout-masthead" class="h-item h1"><h1 class="head h">F.A.S</h1></div><div id="workout-problem-intro" class="h-item r-bord workout-problem">
+<span id="overview" class="case-anchor" aria-hidden="true"></span><div class="h-intro"><h2 class="workout-problem-title">Design<br>Problem</h2><div class="h-inner set2 workout-prototype" role="region" aria-label="App prototype slideshow"><div class="workout-screen-track"><img src="assets/fitness-screen-home.webp" alt="Complete equipment selection home screen"><img src="assets/fitness-screen-using.webp" alt="Equipment A-301 in use"><img src="assets/fitness-screen-plan.webp" alt="Daily fitness plan"><img src="assets/fitness-screen-home.webp" alt="" aria-hidden="true"></div></div><div class="workout-slide-controls"><span>HOME / EQUIPMENT / DAILY PLAN</span><button type="button" class="workout-slide-pause" aria-label="Pause prototype slideshow">PAUSE</button></div></div><p class="workout-origin">I often lost count of my sets and did an extra one. When a movement felt wrong, I checked tutorials or switched exercises. These experiences inspired a simpler way to track training and find guidance.</p></div>
+<div id="workout-design-question" class="h-item w-clearfix workout-problem">
+<div class="h-inner set1 workout-poster"><img src="assets/fitness-bodybuilding-pose.webp" alt="Bodybuilding poster in cream, black and vermilion" loading="lazy" draggable="false"></div>
+<div class="h-desc workout-question"><h2 class="h-head ex"><span class="workout-emphasis">HOW MIGHT WE</span> HELP</h2><h2 class="h-head ex">PEOPLE TRACK EACH SET</h2><h2 class="h-head ex">AND FIND GUIDANCE</h2><h2 class="h-head ex">FOR EACH MOVE &amp; MACHINE?</h2></div></div><div id="workout-research-heading" class="h-item stamp w-clearfix research-banner"><span id="research" class="case-anchor" aria-hidden="true"></span><div class="h-block"><h2 class="h-head ex research-title-line">UNDERSTANDING</h2><h2 class="h-head ex research-title-line">OTHER GYM-GOERS</h2></div><div class="stamp-w w-clearfix"><img src="assets/research-findings-stamp.webp?v=2" loading="lazy" alt="Research findings stamp" class="postage"></div></div><div id="workout-interviews" class="h-item flex demo interview-section interview-editorial"><div class="h-col right interview-pains"><div class="block"><h2 class="h-head s">INTERVIEWEE</h2><h2 class="h-head sub-2">PAIN POINTS</h2><div class="divs set3"><div class="div-2 _1"></div><div class="div-2"></div></div></div><div class="h-drop"><p class="interview-note">Paraphrased from my recollection of the interviews.</p><ol class="interview-pain-list"><li><span class="interview-experience">NO EXPERIENCE</span><p>I don’t know how to start. I need guidance on equipment, weights, rest and how much to do.</p></li><li><span class="interview-experience">1 YEAR</span><p>I’m unsure about my form and how to choose weights, sets and reps. I usually follow advice online.</p></li><li><span class="interview-experience">3 YEARS</span><p>I lose track of sets, and meal planning feels like a chore. If I can’t use a new machine, I look it up later and leave it for next time.</p></li></ol></div><a aria-label="View my workout app prototype in Adobe XD" draggable="false" rel="noopener" target="_blank" href="https://xd.adobe.com/view/1016b43f-4d5e-49f6-8c68-a2013e23bd46-4545/" class="prototype-switch" id="prototype"><img class="prototype-switch-knob" src="assets/prototype-red-button.webp" alt="" aria-hidden="true" draggable="false"><span class="prototype-switch-label">VIEW MY<br>PROTOTYPE <span aria-hidden="true">↗</span></span></a></div><div class="h-col left"><div class="h-inner set3 fitness-mind"><img class="h-img set3" src="assets/fitness-mind-extended.webp" alt="A gym-goer thinking about weights, training equipment and nutrition" draggable="false" loading="lazy"></div><div class="h-info-w workout-interviews"><div class="headline set3"><div class="head-wrap"><h2 class="head-title">UNDERSTANDING</h2><h2 class="head-title">OTHER GYM-GOERS</h2></div><div class="head-desc left">Different experience.<br>Different uncertainties.</div></div><div class="h-info-col"><div class="s-grid w-dyn-list"><div role="list" class="s-block w-dyn-items"><div role="listitem" class="item l w-dyn-item"><div class="interview-card"><div class="item-img-w"><div class="item-img w-embed"><img src="assets/fitness-training-backgrounds.webp" alt="Illustration of three adults with lean, muscular and very muscular builds" draggable="false"></div></div><div class="item-block"><div class="item-tw"><h3 class="item-title">THREE TRAINING BACKGROUNDS</h3></div><div class="item-desc">I explored others' fitness experiences through video calls. From what I recall, interviewees ranged from complete beginners to people with around one year or three years of training.</div></div></div></div></div></div></div></div></div></div><section id="workout-survey" class="h-item awards workout-survey" aria-label="External survey findings"><div class="survey-carousel"><div class="survey-viewport" tabindex="0" aria-label="Survey statistics"><div class="survey-track"><div class="survey-group"><div class="survey-stat"><div class="survey-copy"><span>Unsure what to do</span><h3>IN THE GYM</h3></div><strong class="survey-number">55<span>%</span></strong></div><div class="survey-stat"><div class="survey-copy"><span>Too embarrassed to</span><h3>ASK FOR HELP</h3></div><strong class="survey-number">23<span>%</span></strong></div><div class="survey-stat"><div class="survey-copy"><span>Often make up</span><h3>THEIR WORKOUT</h3></div><strong class="survey-number">18<span>%</span></strong></div><div class="survey-stat"><div class="survey-copy"><span>Have copied another</span><h3>PERSON’S WORKOUT</h3></div><strong class="survey-number">20<span>%</span></strong></div></div><div class="survey-relevance"><h3>RELEVANCE TO THIS PROJECT</h3><p>These findings provide context for making training guidance easier to access. They echo the uncertainty described in my interviews: how to structure a workout, and putting off unfamiliar equipment until another visit.</p></div></div></div><label class="survey-pause"><input type="checkbox"> PAUSE SLIDES</label></div><p class="survey-source">EXTERNAL RESEARCH · <a href="https://www.nuffieldhealth.com/article/brits-admit-to-being-clueless-about-what-theyre-doing-in-the-gym" target="_blank" rel="noopener">Nuffield Health, 2018 ↗</a> · 2,000 current or former UK gym-goers. Added during the 2026 project review; separate from my interviews.</p></section><div id="workout-visual-direction" class="h-item aw visual-direction"><span id="visuals" class="case-anchor" aria-hidden="true"></span><div class="h-row"><div class="h-col half sub2"><div class="h-inn w-clearfix"><div class="h-inner set4"><img src="assets/fitness-left-arm-parallel.webp" loading="lazy" alt="Left arm flexing in a constructivist fitness poster" class="h-img set4 blend hat"></div><h2 class="m-head s1 visual-fit">The</h2></div><div class="h-inn sp w-clearfix"><h2 class="m-head sub visual-fit">VISUAL</h2></div></div><div class="h-col half r"><div class="h-inner set5 star"><img class="h-img set5 star" src="assets/fitness-upper-body-parallel.webp" alt="Upper body muscles in a constructivist fitness poster" draggable="false" loading="lazy"></div></div></div><div class="h-row sp w-clearfix"><div class="h-inner set4"><img src="assets/fitness-calf-detail-matched.webp" loading="lazy" alt="Calf muscle detail in a constructivist fitness poster" class="h-img set4 blend award"></div><h2 class="m-head visual-fit direction-word">DIRECTION</h2></div><div class="h-row sp text w-clearfix personal-reflection"><div class="h-block sub w-clearfix"><h2 class="m-head shape b visual-fit reflection-title">REFLECTION</h2></div><div class="h-description desktop"><div class="txt"><p class="reflection-lead">I wanted to bring the bold presence of poster typography into the app.</p><p>Drawn to Soviet-era posters, I used red and cream, radiating graphics, uppercase type and equipment numbers to create a strong visual identity.</p><p>This was a personal aesthetic choice, not a preference established through interviews. Later trials made me realise that typography and layouts that convey a strong mood do not always make information easy to read quickly during a workout.</p></div></div><div class="h-description mobile"><div class="txt"><p class="reflection-lead">I wanted to bring the bold presence of poster typography into the app.</p><p>Drawn to Soviet-era posters, I used red and cream, radiating graphics, uppercase type and equipment numbers to create a strong visual identity.</p><p>This was a personal aesthetic choice, not a preference established through interviews. Later trials made me realise that typography and layouts that convey a strong mood do not always make information easy to read quickly during a workout.</p></div></div></div></div><section id="workout-project-notes" class="h-item r leather-notes" aria-label="Design process and project notes"><span id="process" class="case-anchor" aria-hidden="true"></span><p class="leather-guide">PROJECT NOTES <span>Explore the cards · Unfasten a strap to read more</span></p><div class="aw-block-w"><article class="aw-block leather-card" tabindex="0" aria-label="GUIDANCE IN THE MOMENT"><div class="aw-content leather-surface"><div class="leather-copy"><p class="leather-kicker">03 / DESIGN OPPORTUNITY</p><p>Recording and guidance should be available while training happens.</p><p>My lost counts and the interviews pointed toward one idea: bring equipment, workout plans and training records together, with less guesswork in the moment.</p></div><div class="aw-infos center h"><span class="metal-stud" aria-hidden="true"></span><div class="aw-info"><h3 class="aw-name">GUIDANCE IN THE MOMENT</h3><p class="aw-role">From experience to a design opportunity</p></div></div></div></article><article class="aw-block leather-card" tabindex="0" aria-label="FROM SKETCH TO SCREEN"><div class="aw-content leather-surface"><div class="leather-copy"><p class="leather-kicker">04 / FORMING THE PROTOTYPE</p><p>I moved from a rough sketch directly into interface design, without a full comparison of low-fidelity options or multiple validation rounds.</p><p>Equipment icons and numbers became entry points. Selecting a machine was intended to link reps, sets and plans, with custom settings or app suggestions.</p></div><div class="aw-infos center h"><span class="metal-stud" aria-hidden="true"></span><div class="aw-info"><h3 class="aw-name">FROM SKETCH TO SCREEN</h3><p class="aw-role">An independent interface exploration</p></div></div></div><details class="leather-more" name="project-notes"><summary><span class="strap-stud" aria-hidden="true"></span><span>WHY A CAMERA?</span><span class="strap-toggle" aria-hidden="true"></span></summary><div class="leather-extension leather-surface"><h4>Less manual input was the intention</h4><p>I initially thought camera-based recording would be more convenient during training. But automatic recording and form guidance were never implemented. The final deliverable remained a concept and interface prototype.</p></div></details></article><article class="aw-block leather-card" tabindex="0" aria-label="A CONCEPT, WITH LIMITS"><div class="aw-content leather-surface"><div class="leather-copy"><p class="leather-kicker">05 / COMPLETED SCOPE</p><p>The prototype explored equipment entry points and related recording and planning ideas.</p><p>The demo showed adding unfamiliar equipment and responding to an unfinished workout. It demonstrated intended screens, not working recognition, connectivity or automatic tracking.</p></div><div class="aw-infos center h"><span class="metal-stud" aria-hidden="true"></span><div class="aw-info"><h3 class="aw-name">A CONCEPT, WITH LIMITS</h3><p class="aw-role">What the prototype actually demonstrated</p></div></div></div><details class="leather-more" name="project-notes"><summary><span class="strap-stud" aria-hidden="true"></span><span>VIEW THE PROTOTYPE SCOPE</span><span class="strap-toggle" aria-hidden="true"></span></summary><div class="leather-extension leather-surface"><h4>Built, demonstrated or only imagined?</h4><dl class="scope-list"><div><dt>Equipment icons &amp; numbers</dt><dd>Prototype screens linking equipment with recording and planning ideas.</dd></div><div><dt>Adding unfamiliar equipment</dt><dd>Photo-recognition and Bluetooth entry screens in the demo; neither capability was implemented.</dd></div><div><dt>An unfinished workout</dt><dd>Demo screens for entering a reason and finding an alternative.</dd></div><div><dt>Automatic reps, sets &amp; form guidance</dt><dd>Concept only. No functioning recognition.</dd></div><div><dt>Equipment information &amp; tutorials</dt><dd>Planned content, not included in the prototype.</dd></div></dl><p class="leather-note">This review describes the actual deliverable. Any supporting screens should come from the original prototype, not newly drawn flows presented as past work.</p></div></details></article><article class="aw-block leather-card" tabindex="0" aria-label="LESS INPUT. MORE SETUP."><div class="aw-content leather-surface"><div class="leather-copy"><p class="leather-kicker">06 / IN-CONTEXT TRIAL</p><p>Saving manual input could add preparation before training.</p><p>From what I recall, two people tried positioning a phone, performing movements and using the interface prototype during a workout. The trial explored placement and use, not recognition accuracy.</p></div><div class="aw-infos center h"><span class="metal-stud" aria-hidden="true"></span><div class="aw-info"><h3 class="aw-name">LESS INPUT. MORE SETUP.</h3><p class="aw-role">Trying the concept during a workout</p></div></div></div><details class="leather-more" name="project-notes"><summary><span class="strap-stud" aria-hidden="true"></span><span>OPEN THE TRIAL NOTES</span><span class="strap-toggle" aria-hidden="true"></span></summary><div class="leather-extension leather-surface"><h4>Repeated camera adjustments</h4><p>Angle and distance needed attention. Switching machines could mean finding a new camera position, conflicting with the aim of starting quickly.</p><h4>Harder to read at a distance</h4><p>I recall feedback that text was difficult to see when the phone was farther away. The specific screens and distances were not documented well enough to verify.</p><h4>Reading effort up close</h4><p>Later use also made me question the strong typography: a distinctive visual mood did not necessarily help people read quickly during a workout.</p><p class="leather-note">These observations are recalled, qualitative feedback—not measured usability results.</p></div></details></article><article class="aw-block leather-card" tabindex="0" aria-label="COMPLETE THE CORE FLOW"><div class="aw-content leather-surface"><div class="leather-copy"><p class="leather-kicker">07 / WHAT COMES NEXT</p><p>The original aim was to address lost counts and missing guidance. Yet equipment entry screens did not show a complete path through recording, reviewing progress, finding tutorials and finishing a workout.</p><p>Next I would complete that journey, improve reading hierarchy and compare recording methods.</p></div><div class="aw-infos center h"><span class="metal-stud" aria-hidden="true"></span><div class="aw-info"><h3 class="aw-name">COMPLETE THE CORE FLOW</h3><p class="aw-role">Start, record, review and finish</p></div></div></div><details class="leather-more" name="project-notes"><summary><span class="strap-stud" aria-hidden="true"></span><span>OPEN THE NEXT STEPS</span><span class="strap-toggle" aria-hidden="true"></span></summary><div class="leather-extension leather-surface"><h4>What I would test next</h4><ul><li><strong>Complete the recording flow:</strong> start a session, view reps and sets, confirm or edit them, then finish. Test whether automation actually reduces effort.</li><li><strong>Rework reading hierarchy:</strong> make training data easier to scan and reduce long uppercase passages. Test both handheld and distant viewing; retain the bold style in titles and graphics.</li><li><strong>Compare recording methods:</strong> connected equipment is only a future idea. Device type, implementation and effort remain unknown; camera friction alone does not prove another method is better.</li></ul></div></details></article><article class="aw-block leather-card" tabindex="0" aria-label="START. CHECK IN. ADJUST."><div class="aw-content leather-surface"><div class="leather-copy"><p class="leather-kicker">07 / A NEW REVIEW IDEA</p><p>For beginners unsure of their capacity, I would explore a cautious starting plan, then ask about actual weights, reps, sets and perceived effort to inform adjustments.</p><p>This idea emerged during this review. No screens or recommendation rules exist yet. “Cautious” is a design intention, not demonstrated safety or suitability.</p></div><div class="aw-infos center h"><span class="metal-stud" aria-hidden="true"></span><div class="aw-info"><h3 class="aw-name">START. CHECK IN. ADJUST.</h3><p class="aw-role">A later idea, not an original feature</p></div></div></div></article><article class="aw-block leather-card" tabindex="0" aria-label="THE COST OF AN IDEA"><div class="aw-content leather-surface"><div class="leather-copy"><p class="leather-kicker">08 / PROJECT TAKEAWAYS</p><p>I brought equipment, plans and records into one concept. In-context use exposed two gaps: camera setup could interrupt training, and bold typography could add reading effort.</p><p>The project did not prove automatic recording solved the problem. It clarified what to test next: can users start quickly, read clearly and know what they completed?</p></div><div class="aw-infos center h"><span class="metal-stud" aria-hidden="true"></span><div class="aw-info"><h3 class="aw-name">THE COST OF AN IDEA</h3><p class="aw-role">From expressing a concept to understanding its use</p></div></div></div><details class="leather-more" name="project-notes"><summary><span class="strap-stud" aria-hidden="true"></span><span>WHAT THIS REVIEW ADDS</span><span class="strap-toggle" aria-hidden="true"></span></summary><div class="leather-extension leather-surface"><h4>A clearer account of the project</h4><p>The story now connects experience, research, design choices, prototype scope, trial issues and future validation. It keeps unfinished capabilities and later ideas visible rather than presenting them as completed work.</p></div></details></article></div><div class="leather-reader" role="region" aria-label="Expanded project notes"></div></section></div><footer class="workout-footer"><a href="../index.html#/" target="_top">Shay Wei</a><span>Workout App · Design case study</span><a href="mailto:1466671844@qq.com">Get in touch ↗</a></footer></div></main><script src="assets/e07f811afa67.js" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script><script src="assets/fbb4c9962006.js" type="text/javascript"></script><script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // The shared shell scrolls independently of the original #app intro transform.
+        window.portfolioScroll = createPortfolioScroll('#app');
+        window.portfolioScroll.start();
+    });
+</script>
+
+<script>
+    if (typeof vh === "undefined") {
+        //100vh Fix on Mobile
+        let vh = window.innerHeight * 0.01;
+        document.documentElement.style.setProperty('--vh', `${vh}px`);
+
+        window.addEventListener('resize', () => {
+            vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        });
+    }
+</script>
+
+<script src="stencil-fit.js?v=7"></script><script src="prototype-slides.js"></script><script src="leather-notes.js?v=20261022-scroll-4"></script><nav class="nav default workout-nav" aria-label="Workout App navigation"><div class="nav-inner"><a class="workout-owner" href="../index.html#/" target="_top">Shay Wei</a><a class="workout-brand" href="#overview">workoutapp</a><div class="workout-nav-links"><a href="#overview">Overview</a><a href="#research">Research</a><a href="#visuals">Visuals</a><a href="#process">Process</a><a href="#prototype">Prototype ↗</a></div></div></nav><script src="workout-nav.js?v=20261213-nav"></script></body></html>

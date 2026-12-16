@@ -1,0 +1,153 @@
+.press-rep {
+  display:block; position:relative; padding:0; background:none; border:0; color:#1b1913;
+  width:100%; cursor:grab; touch-action:pan-y pinch-zoom; text-align:left;
+  -webkit-user-select:none; user-select:none; overflow:visible;
+}
+.press-rep:active {cursor:grabbing}
+.press-rep:focus-visible {outline:2px solid #a22e18;outline-offset:3px}
+.press-rep canvas {display:block;box-sizing:border-box; border:1px solid #1b1b16; pointer-events:none}
+.press-rep:not(.is-cut) canvas {visibility:hidden}
+.press-rep.is-cut img {opacity:0}
+.rep-lockup {position:absolute;top:calc(100% + 1vw);right:0;height:2.2vw;display:flex;gap:.65vw;align-items:center; white-space:nowrap;z-index:2}
+.rep-invite {font:600 clamp(9px,.75vw,28px)/1.18 "Courier New",monospace;letter-spacing:.018em;color:#731f12;text-transform:uppercase}
+.rep-invite::before {content:"Click to lift ↗"}
+.press-rep[data-done] .rep-invite::before {content:"Reps"}
+.press-rep[data-hold] .rep-invite::before {content:"Hold ↑"}
+.rep-tab {display:flex;border:.11em solid #211e19;padding:.085em;gap:.08em;background:#14110d;box-shadow:0 .065em #ffffda90,0 .11em .2em #22130e40;border-radius:.085em; font:400 1.7vw/1 Impact,"Arial Narrow",sans-serif}
+.rep-slot {width:.75em;height:1.02em;position:relative;perspective:3.5em;isolation:isolate;color:#fbe2ad}
+.rep-slot::after{content:"";position:absolute;top:49.5%;width:100%;height:1px;background:#18140f;left:0;z-index:3;box-shadow:0 1px #fff1}
+.rep-slot b {position:absolute;display:block;left:0;overflow:hidden;width:100%;height:50%;font:inherit;text-align:center;backface-visibility:hidden}
+.rep-slot .up {top:0;transform-origin:50% 100%;background:linear-gradient(#29261e,#4c463a)}
+.rep-slot .down {bottom:0;transform-origin:50% 0%;background:linear-gradient(#363126,#1e1c17)}
+.rep-slot .down span {display:block;transform:translateY(-50%)}
+.rep-slot b:nth-child(n+3){z-index:2}
+.rep-slot b:nth-child(4){transform:rotateX(90deg)}
+.press-rep[data-mile] .rep-slot b {background:#b8351d;color:#fff0cf}
+@media(pointer:coarse){.rep-invite::before{content:"Tap to lift ↗"}}
+@media(max-width:767px){
+ .rep-lockup{top:calc(100% + 3vw);height:6.6vw;gap:2vw}
+ .rep-tab{font-size:4.9vw}
+ .rep-invite{font-size:clamp(9px,2.52vw,16px)}
+}
+@media(max-width:1000px) and (min-width:768px){
+ .rep-invite{font-size:.9vw}
+}
+@media(prefers-reduced-motion:reduce){.press-rep{cursor:pointer}}
+@media (orientation:portrait), (pointer:fine), (min-height:480px){
+  .body.index .rotate{display:none!important}
+}
+@media(min-width:600px) and (max-width:767px){
+ .fitness-static-grid{grid-template-columns:2.04fr 1fr;gap:3vw;padding:0 3.2vw;align-items:start}
+ .sidebar.init.fitness-static{padding-top:116px}
+ .fitness-static .headline.m{border:0;border-right:1px solid #1b1b1640;padding:0 3vw 0 0;text-align:left;grid-row:auto;align-items:stretch;justify-content:space-between}
+ .fitness-static .head-title{font-size:17vw}
+ .fitness-static .head-desc{font-size:3vw;margin-top:.7vw;text-align:left}
+ .fitness-feature .item-title{font-size:2vw;margin-top:1vw}
+ .fitness-static .fitness-feature .item-desc{font-size:2vw;line-height:1.15}
+ .rep-lockup{top:calc(100% + 1vw);height:2.2vw;gap:.7vw}
+ .rep-tab{font-size:1.75vw}
+ .rep-invite{font-size:.98vw}
+}
+
+#workout-masthead {isolation:isolate}
+#workout-masthead .stencil-frame {z-index:1}
+#workout-masthead .lap-track,#workout-masthead .lap-start{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  margin:0;padding:0;border:0;overflow:hidden;background:none;
+}
+#workout-masthead .lap-track{z-index:0;pointer-events:none}
+#workout-masthead .lap-start{z-index:2;cursor:pointer;touch-action:pan-y pinch-zoom}
+#workout-masthead .lap-start:focus-visible{outline:3px solid #ea4628;outline-offset:-4px}
+#workout-masthead .lap-track svg {position:absolute;top:0;left:0;width:140%;height:100%;max-width:none}
+#workout-masthead .lap-body {position:absolute;top:0;left:0;height:63%;aspect-ratio:1;pointer-events:none}
+#workout-masthead .lap-body canvas{display:block}
+@media(prefers-reduced-motion:reduce){
+ #workout-masthead .lap-start,#workout-masthead .lap-track{display:none}
+}
+
+.workout-poster .flex-pose {
+  position:absolute; inset:0; width:100%; height:100%; display:block;
+  padding:0; border:0; background:transparent; cursor:pointer; touch-action:pan-y pinch-zoom;
+}
+.workout-poster .flex-pose:focus-visible { outline:3px solid #191914; outline-offset:-5px }
+.flex-pose canvas { display:block; object-fit:cover; pointer-events:none }
+.flex-pose canvas[hidden] { display:none }
+@media(prefers-reduced-motion:reduce){.workout-poster .flex-pose{display:none}}
+
+.fitness-mind {position:relative}
+.fitness-mind .mind-play {
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  border:0;padding:0;background:transparent;cursor:pointer;
+  touch-action:pan-y pinch-zoom;
+}
+.mind-play:focus-visible {outline:3px solid #ad301a;outline-offset:-4px}
+.mind-play svg {width:100%;height:100%;display:block;pointer-events:none}
+.mind-play .mind-cut,.mind-play .mind-eyes,.mind-play .mind-lid {opacity:0}
+.mind-play .mind-eyes {transition:opacity 95ms}
+.mind-play .mind-eyes.look {opacity:1}
+.mind-play .mind-iris {transition:transform 130ms cubic-bezier(.22,.71,.26,1)}
+@media (prefers-reduced-motion:reduce) {
+  .fitness-mind .mind-play {display:none}
+}
+
+/* Keep the prints aligned with the visible type area, even between breakpoints. */
+.workout-question .h-head .stencil-frame,
+.visual-direction .visual-fit .stencil-frame {display:block;width:100%;white-space:nowrap;overflow-x:clip}
+.visual-direction .h-col.half.sub2 {min-width:0;width:51.04%}
+.visual-direction .h-col.half.r {min-width:0;width:48.96%}
+.visual-direction .h-inn .m-head.s1 {flex:1;min-width:0}
+.visual-direction .h-inner.set5 {width:100%}
+.visual-direction .h-inn.sp .m-head.sub {padding-right:2.35vw}
+.visual-direction .h-inner>.print-action {
+  position:absolute;inset:0;display:block;width:100%;height:100%;z-index:1;
+  padding:0;border:none;background:transparent;cursor:pointer;overflow:hidden;
+  user-select:none;touch-action:pan-y pinch-zoom;
+}
+.print-action:focus-visible{outline:3px solid #fff2ca;outline-offset:-5px}
+.print-action canvas {
+  display:block;position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;pointer-events:none;
+}
+.print-action canvas[hidden] {display:none}
+.print-action[data-pose="curl"] canvas{object-position:center top}
+.print-action span {
+  display:flex;align-items:center;gap:.6em;
+  background:#1c1913;color:#ffe7af;
+  padding:.52em .75em;position:absolute;bottom:5%;left:5%;line-height:1;
+  font:700 clamp(10px,.81vw,28px)/1 'Courier New',monospace;
+  letter-spacing:.055em;text-transform:uppercase;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.print-action span::before {content:"";width:.7em;height:.7em;border-radius:50%;background:#ed5835;box-shadow:0 0 0 1px #f3c58b}
+.print-action:not([data-pose=chest]) span{left:auto;right:5%}
+.print-action[data-active] span{transform:translateY(40%);opacity:0}
+@media(min-width:480px) and (max-width:767px) {
+  .leather-notes .aw-block-w {flex-direction:column}
+  .visual-direction .personal-reflection {display:flex;flex-direction:column;align-items:stretch;gap:3vw;height:auto}
+  .visual-direction .personal-reflection .h-description.desktop {display:block;width:100%;height:auto;margin:0;padding:0;border:0}
+  .visual-direction .personal-reflection .h-description.mobile {display:none}
+  .visual-direction .personal-reflection .h-block.sub {height:auto;min-height:0;padding:0;border:0;margin:0}
+  .visual-direction .personal-reflection .txt {font-size:clamp(18px,3.6vw,24px);width:100%;margin:0;border:0}
+}
+@media(max-width:479px) {
+  .visual-direction .h-col.half.r {width:100%}
+  .visual-direction .h-col.half.sub2 {
+    width:100%;display:grid;grid-template-columns:48% 52%;
+    align-items:center;height:auto;margin-top:3.6vw;
+  }
+  .visual-direction .h-col.half.sub2 .h-inn {display:flex;align-items:center;width:100%;height:23vw;min-width:0}
+  .visual-direction .h-inn .m-head.s1,.visual-direction .h-inn.sp .m-head.sub,
+  .visual-direction .h-row .direction-word {
+    min-width:0;margin:0;padding:1.5vw .7vw 0 0;
+    font-size:29.5vw;line-height:21.5vw;
+  }
+  .visual-direction .h-inn .m-head.s1 {margin-right:2vw}
+  .visual-direction .h-inner.set4 {display:block;height:23vw;flex:0 0 17.5vw;margin:0 2.5vw 0 0}
+  .visual-direction>.h-row.sp:not(.text) {width:100%;flex-direction:row;align-items:center;justify-content:start;margin-top:3vw}
+  .visual-direction>.h-row.sp .h-inner.set4 {flex-basis:29vw;width:29vw;height:23vw}
+  .visual-direction .print-action span {font-size:clamp(9px,2.4vw,14px);letter-spacing:0}
+  .print-action:not([data-pose=chest]) span {padding:.35em .5em;gap:.4em}
+}
+@media(prefers-reduced-motion:reduce) {
+ .visual-direction .h-inner>.print-action{display:none}
+}

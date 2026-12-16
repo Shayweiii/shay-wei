@@ -1,0 +1,134 @@
+{
+  "statusLabel": "Verified snapshots · Counts are rounded as displayed by each platform.",
+  "platforms": [
+    {
+      "id": "bilibili",
+      "name": "Bilibili",
+      "viewCount": 3290000,
+      "periodLabel": "Lifetime views · Through the verification date",
+      "sourceLabel": "Bilibili profile; displayed as 329万 (rounded)",
+      "profileUrl": "https://space.bilibili.com/35330098",
+      "evidenceUrl": "./evidence/bilibili-dashboard.jpg",
+      "approximate": true,
+      "checkedAt": "2026-10-24T08:58:01Z",
+      "evidenceNote": "Earlier screenshot",
+      "checkedOn": "2026-10-24",
+      "accountLabel": "一只画猿",
+      "evidenceTranslation": [
+        {
+          "heading": "Creator Center · Account totals",
+          "sourceHeading": "创作中心",
+          "note": "In the screenshot, 万 means 10,000.",
+          "columns": ["Metric", "Total"],
+          "rows": [
+            ["粉丝量", "Followers", "1,353"],
+            ["播放量", "Total views", "3.29M"],
+            ["弹幕量", "On-screen comments (danmaku)", "1,641"],
+            ["稿件数", "Uploads", "67"]
+          ]
+        },
+        {
+          "heading": "Last 30 days",
+          "sourceHeading": "近30日数据",
+          "note": "Updated through October 22.",
+          "columns": ["Metric", "Last 30 days", "Yesterday"],
+          "rows": [
+            ["涨粉", "Followers gained", "4", "—"],
+            ["视频播放", "Video views", "30K", "775"],
+            ["评论", "Comments", "19", "—"],
+            ["收益", "Earnings", "0.00", "0.00"]
+          ]
+        }
+      ],
+      "evidenceGlossary": [
+        ["创作中心", "Creator Center"],
+        ["问问小B", "Ask Xiao B"],
+        ["权益中心", "Creator benefits"],
+        ["花火商单", "Huahuo brand deals"],
+        ["进阶粉丝分析", "Advanced audience analytics"],
+        ["12/18项权益", "12 of 18 benefits"],
+        ["Hi，我是小B", "Hi, I’m Xiao B"],
+        ["你的创作搭子，随叫随到", "Your creative assistant, here whenever you need me"],
+        ["问一问", "Ask a question"],
+        ["常用服务", "Frequently used tools"],
+        ["稿件管理", "Manage uploads"],
+        ["互动管理", "Manage interactions"],
+        ["粉丝管理", "Manage followers"],
+        ["收益中心", "Earnings center"],
+        ["任务中心", "Task center"],
+        ["流量奖励", "Traffic rewards"],
+        ["创作激励", "Creator incentives"],
+        ["更多功能", "More tools"],
+        ["更新至10月22日", "Updated through October 22"],
+        ["昨日", "Yesterday"],
+        ["你已获得花火商单资格，快来开通吧", "You qualify for Huahuo brand deals. Activate them to get started."],
+        ["展开更多", "Show more"]
+      ]
+    },
+    {
+      "id": "douyin",
+      "name": "Douyin",
+      "viewCount": 2493200,
+      "periodLabel": "Sep 24–Oct 23, 2026 · 30-day views",
+      "sourceLabel": "Douyin Creator Center; displayed as 249.32万 (rounded). Daily reporting.",
+      "profileUrl": "https://www.douyin.com/user/MS4wLjABAAAATAkjtx62yrz2LgT-HB1BNp2kMXi4iQ-JiOMl4CxoF-E",
+      "evidenceUrl": "./evidence/douyin-dashboard.jpg",
+      "approximate": true,
+      "checkedAt": "2026-10-24T08:58:01Z",
+      "evidenceNote": "Earlier screenshot",
+      "checkedOn": "2026-10-24",
+      "accountLabel": "一只画猿",
+      "evidenceTranslation": [
+        {
+          "heading": "Post performance · Last 30 days",
+          "sourceHeading": "经营数据",
+          "note": "Some metrics update the following day. In the screenshot, 万 means 10,000.",
+          "columns": ["Metric", "Last 30 days", "Change shown"],
+          "rows": [
+            ["投稿数", "Posts", "13", "−7.1%"],
+            ["播放量", "Views", "2.493M", "19,871%"],
+            ["完播率", "Video completion rate", "36.77%", "+69.5%"],
+            ["互动指数", "Engagement index", "13.43%", "—"],
+            ["点赞量", "Likes", "197K", "33,219%"],
+            ["作品搜索", "Video searches", "16K", "−11%"]
+          ]
+        },
+        {
+          "heading": "Account diagnostics",
+          "sourceHeading": "账号诊断",
+          "columns": ["Metric", "Your account", "Similar creators"],
+          "rows": [
+            ["播放量", "Views", "484K", "9"],
+            ["互动率", "Engagement rate", "15.9%", "8.1%"],
+            ["投稿量", "Posts", "2", "1"],
+            ["粉丝净增", "Net followers gained", "104", "1"],
+            ["完播率", "Video completion rate", "38.2%", "21.1%"]
+          ]
+        },
+        {
+          "heading": "Views in the last 7 days",
+          "sourceHeading": "近7日播放量",
+          "columns": ["Metric", "Value"],
+          "rows": [
+            ["近7日播放量", "Video views", "484K"],
+            ["超过同类作者", "Similar creators with fewer views", "99.98%"]
+          ]
+        }
+      ],
+      "evidenceGlossary": [
+        ["数据中心", "Analytics Center"],
+        ["总览", "Overview"],
+        ["作品分析", "Content analytics"],
+        ["粉丝分析", "Audience analytics"],
+        ["收入分析", "Income analytics"],
+        ["部分数据次日更新", "Some metrics update the following day"],
+        ["你的账号", "Your account"],
+        ["同类作者", "Similar creators"],
+        ["近30日", "Last 30 days"],
+        ["作品", "Content"],
+        ["投稿", "Posts"],
+        ["直播", "Live streams"]
+      ]
+    }
+  ]
+}

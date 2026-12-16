@@ -1,0 +1,238 @@
+#navContainer { display: none; }
+.content-container.muse-panel { padding: 0; }
+.muse-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  container-type: inline-size;
+  --phone: min(39.9cqw, 37svh);
+}
+.muse-stage .home-hero-background { inset: 0; pointer-events: none; }
+.home-hero-bg-s.muse-notes {
+  left: 50%; top: 50%; width: max(104cqw, 123svh); max-width: none; height: auto;
+  filter: url("#muse-orange");
+  transform: translate(-50%, -50%) rotate(18deg);
+}
+.muse-stage .muse-hero, .muse-stage .muse-manifesto {
+  min-height: 100svh; padding: 0;
+}
+.muse-hero .pencil-banner {
+  position: absolute; top: 0; margin: 0; height: auto;
+  font: 700 max(11px, 1.1cqw)/2 "Aeonik Pro", sans-serif;
+  letter-spacing: -.02em;
+}
+.muse-tape { display: flex; white-space: nowrap; flex: none; }
+.muse-hero .home-hero-row { font-size: min(1cqw, 1.76svh); gap: 1.71em; margin-top: 2svh; }
+.muse-title {
+  margin: 0;
+  font: 900 32em/.91 Impact, Lateral, sans-serif;
+  letter-spacing: -.025em;
+}
+.muse-hero .muse-subtitle {
+  margin: 0; padding: 0; font: 500 3.05em/1.03 "Aeonik Pro", sans-serif;
+  text-align: center; letter-spacing: -.015em; text-transform: none;
+}
+
+/* Both screens sit inside the metal rims from the original 3840 × 2160 render. */
+.muse-duet { position: relative; z-index: 2; pointer-events: none; }
+.muse-pair {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--phone) * .25);
+}
+.muse-phone {
+  position: relative;
+  flex: none;
+  width: var(--phone);
+  aspect-ratio: 882 / 1812;
+  border-radius: 16.8% / 8.17%;
+  box-shadow: 0 calc(var(--phone) * .045) calc(var(--phone) * .055) #121d3729;
+}
+.muse-glass {
+  position: absolute;
+  inset: -.22075% -.68%;
+  background: url("assets/muse-showcase-motion-poster.webp") 31.229% 50% / 429.5302% 118.68132% no-repeat;
+}
+.muse-phone:nth-child(2) .muse-glass { background-position-x: 68.7712%; }
+.muse-glass video {
+  position: absolute;
+  left: 5.26%; top: 2.24%; width: 88.7%; height: 95.47%;
+  border-radius: 15.7% / 7.16%;
+  display: block;
+  object-fit: fill;
+}
+.muse-phone:nth-child(2) video { left: 5.94%; }
+.muse-duet-play:not([hidden]) {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6svh);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid black;
+  border-radius: 50%;
+  background: #ff6516;
+  color: black;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* The static layout remains in reading order without scroll animation. */
+.muse-stage.has-stereo { height: 100svh; }
+.has-stereo .muse-hero, .has-stereo .muse-manifesto, .has-stereo .muse-duet {
+  position: absolute; inset: 0;
+}
+.has-stereo .muse-duet { display: grid; align-items: center; }
+.has-stereo .muse-hero, .has-stereo .muse-manifesto { clip-path: inset(0 50% 0 0); }
+.has-stereo .muse-copy { clip-path: inset(0 0 0 50%); }
+.has-stereo .muse-tape { animation: muse-tape 40s linear infinite; }
+.has-stereo .muse-title { animation: muse-arrive 1.3s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes muse-tape { to { transform: translateX(-50%); } }
+.muse-meters {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .32svh; color: black;
+}
+.muse-meters i { width: var(--phone); height: max(1px, .34svh); border-radius: 4px; background: currentColor; }
+.muse-sticker {
+  position: absolute;
+  z-index: 2;
+  width: 12em;
+  aspect-ratio: 1;
+  background: url("assets/muse-icons.webp") no-repeat;
+  background-size: 200% 200%;
+  pointer-events: none;
+}
+.has-stereo .muse-sticker {
+  animation: muse-arrive 1.2s cubic-bezier(.22, 1, .36, 1) var(--delay, .45s) both;
+}
+.muse-headphones { background-position: 0 0; left: -2%; top: -7%; rotate: -15deg; }
+.muse-record { background-position: 100% 0; right: -5%; top: 42%; rotate: 12deg; --delay: .65s; }
+.muse-mood { background-position: 0 100%; left: -4%; bottom: 7%; rotate: -10deg; --delay: .8s; clip-path: inset(9% 0 0); }
+.muse-heart { background-position: 100% 100%; width: 9em; left: 57%; top: 8%; rotate: 10deg; --delay: .55s; clip-path: inset(0 0 0 6%); }
+@keyframes muse-arrive {
+  from { opacity: 0; translate: 0 1.5rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+.muse-design-tabs .content-wrap-m { max-width: 66em; }
+.muse-design-tabs .tabs-nav { width: min(100%, 32em); }
+.muse-design-tabs .tab-content__text { gap: 1.5em; }
+@media (min-width: 992px) {
+  .muse-design-tabs .tab-content__text { min-height: 33.75em; justify-content: space-between; }
+}
+.muse-design-tabs .tab-content__text .p-l { font-size: 1.45em; line-height: 1.4; }
+.muse-design-tabs .tab-content__text .p-l > span { display: block; }
+.muse-design-tabs .tab-content__text .p-l > span + span { margin-top: .7em; }
+.muse-design-tabs .tab-content__visual { flex-shrink: 0; background: #e9ccff; }
+.muse-design-tabs .tabs-nav__button:focus-visible { outline: 3px solid #6744c5; outline-offset: 4px; }
+.muse-design-art { padding: 5%; display: flex; flex-direction: column; justify-content: space-between; gap: 4%; color: #111; }
+.muse-art-label, .muse-art-caption { font-family: Arial, sans-serif; font-size: clamp(.65rem, .85vw, 1rem); font-weight: 700; line-height: 1.4; margin: 0; }
+.muse-art-label { letter-spacing: .06em; }
+.muse-art-caption { text-align: center; font-weight: 400; }
+.muse-art-pair { display: flex; justify-content: center; align-items: center; gap: 7%; height: 82%; min-height: 0; }
+.muse-art-pair img { height: 94%; width: auto; max-width: 44%; object-fit: contain; border: 2px solid #151515; border-radius: 1em; background: #f5ffff; }
+.muse-art-pair img:first-child { transform: rotate(-5deg) translateY(-1%); }
+.muse-art-pair img:last-child { transform: rotate(5deg) translateY(2%); }
+.muse-flow-art .muse-art-pair img { transform: none; }
+.muse-flow-art .muse-art-pair img:last-child { transform: translateY(4%); }
+.muse-research-layout { display: grid; grid-template-columns: 1fr 1.05fr; gap: 5%; min-height: 0; height: 88%; }
+.muse-reference-notes { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.muse-note-number { font-size: .85em; opacity: .65; margin-bottom: .4em; }
+.muse-reference-notes strong { font-size: clamp(1.15rem, 2vw, 2rem); line-height: 1.15; letter-spacing: -.03em; }
+.muse-reference-notes strong + .muse-note-number { margin-top: 1.4em; }
+.muse-reference-notes p { font-size: .8em; margin: 1.4em 0 0; }
+.muse-reference-swatches { display: flex; gap: .4em; margin-top: 1em; }
+.muse-reference-swatches i { width: 1.6em; height: 1.6em; border: 1px solid #111; border-radius: 50%; background: #c5f3ed; }
+.muse-reference-swatches i:nth-child(2) { background: #c8edff; }
+.muse-reference-swatches i:nth-child(3) { background: #16c1b2; }
+.muse-research-layout figure { margin: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7em; min-height: 0; }
+.muse-research-layout img { height: 86%; width: auto; max-width: 100%; object-fit: contain; border: 2px solid #151515; border-radius: .8em; }
+.muse-research-layout figcaption { font-size: clamp(.6rem, .75vw, .85rem); line-height: 1.35; text-align: center; }
+@media (max-width: 767px) {
+  .muse-design-tabs .tab-content__text { gap: 1.5em; }
+  .muse-design-tabs .tab-content__text .p-l { font-size: 1.125rem; }
+  .muse-design-tabs .tab-content__text .h-l { font-size: 5em; }
+  .muse-design-tabs .tab-content__visual { order: 0; }
+  .muse-design-tabs .tab-content__text-wrap { order: 1; }
+  .muse-design-tabs .tabs-nav { flex-wrap: nowrap; gap: .3em; }
+  .muse-design-tabs .tabs-nav__button { padding-inline: 1.2em; }
+  .muse-art-pair img { border-radius: .6em; border-width: 1px; }
+  .muse-research-layout img { border-width: 1px; }
+}
+.muse-creative-section .testimonial-row-col { padding-right: 2em; gap: 2em; }
+.muse-creative-section .testimonial-row-col .h-d { font-size: 8.5em; }
+.muse-creative-intro { font-size: 1.4em; line-height: 1.45; max-width: 28ch; margin: 0; }
+.muse-drag-hint { font-size: 1em; margin: 0; }
+.muse-principle-copy h4 { font-size: 1.8em; line-height: 1.15; margin: 0 0 1.2em; }
+.muse-principle-copy p { font-size: 1.5em; line-height: 1.4; margin: 0; }
+.muse-principle-index { font-size: .9em; letter-spacing: .07em; margin: 0; }
+.muse-creative-section .muse-creative-poster { background: linear-gradient(145deg, #c5f3ed, #dcefff); overflow: hidden; }
+.muse-creative-poster .h-ml { position: relative; z-index: 1; }
+.muse-creative-section .muse-principle-clarity { background: #dcefff; }
+.muse-creative-section .muse-principle-purpose { background: #fff1bf; }
+@media (max-width: 767px) {
+  .muse-creative-section .testimonial-row-col { padding-right: 0; gap: 1.5em; }
+  .muse-creative-section .testimonial-row-col .h-d { font-size: 5.75em; }
+  .muse-creative-intro { font-size: 1.125rem; }
+  .muse-principle-copy h4 { font-size: 1.5em; margin-bottom: 1em; }
+  .muse-principle-copy p { font-size: 1.125rem; }
+  .muse-creative-poster .h-ml { font-size: 4em; }
+}
+.muse-footer-strip { padding-block: 2em; overflow: hidden; }
+.muse-footer-marquee .muse-marquee-item { cursor: default; }
+.muse-footer-note { font: 700 9em/1 Arial, sans-serif; transform: rotate(-12deg); }
+@media (max-width: 767px) {
+  .muse-footer-marquee { font-size: 8px; }
+  .muse-footer-marquee .muse-marquee-item.button-main { font-size: inherit; }
+  .muse-footer-marquee .marquee-cta-h { font-size: 16em; }
+  .muse-footer-marquee .marquee-cta-dot { width: 14em; }
+  .muse-footer-note { font-size: 8em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .muse-footer-marquee [data-marquee-scroll-target],
+  .muse-footer-marquee [data-marquee-collection-target] { transform: none !important; }
+}
+.muse-manifesto .muse-phrase-inner {
+  font-size: min(11.5cqw, 18.4svh); width: 100%; max-width: none; gap: .17em;
+}
+.muse-manifesto .muse-phrase-row { gap: .12em; max-width: none; position: relative; }
+.muse-manifesto .is--first { margin: 0 0 0 9%; }
+.muse-manifesto .is--center { margin: 0 9% 0 0; }
+.muse-manifesto .is--last { margin: 0 0 0 15%; }
+.muse-manifesto .h-d { margin: 0; padding: 0; font-size: 1em; line-height: .9; white-space: nowrap; }
+.muse-manifesto .muse-sticker {
+  position: relative; inset: auto; flex: none;
+  width: .92em; animation: none;
+}
+@media (orientation: portrait) {
+  .muse-hero .home-hero-row { font-size: min(1cqw, .7svh); margin-top: -3svh; gap: 9.23em; }
+  .muse-title { font-size: 36em; }
+  .muse-hero .muse-subtitle { font-size: 7.1em; line-height: 1.1; }
+  .muse-subtitle span { display: block; }
+  .home-hero-bg-s.muse-notes { width: 112svh; }
+  .muse-hero .muse-sticker { width: 23em; }
+  .muse-headphones { left: 1%; top: -56%; }
+  .muse-record { right: 0; top: 21%; }
+  .muse-mood { left: 2%; top: 110%; }
+  .muse-hero .muse-heart { width: 18em; top: -32%; left: 68%; }
+  .muse-manifesto .muse-phrase-inner { font-size: 17.8cqw; gap: .35em; }
+  .muse-manifesto .is--first, .muse-manifesto .is--last { margin-left: 3%; }
+  .muse-manifesto .is--center { margin-right: 3%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .muse-stage .muse-hero, .muse-stage .muse-manifesto { min-height: 70svh; }
+}
+@media (prefers-reduced-motion: reduce) and (orientation: portrait) {
+  .muse-stage .muse-hero { min-height: min(100svh, 145cqw); }
+}
+
+/* Design approach uses the existing three-card reveal. */
+.muse-approach-section .square-card { gap: 1.25em; }
+.muse-approach-section .h-ml { font-size: 4.2em; line-height: .95; }
+.muse-approach-copy { position: relative; z-index: 1; font-size: 1.15em; line-height: 1.4; margin: 0; }
+.muse-approach-section .square-card-i { width: 7.75em; height: 7.75em; }

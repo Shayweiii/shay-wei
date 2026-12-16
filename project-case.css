@@ -1,0 +1,45 @@
+body.is-project-case { overflow: hidden; }
+html:has(.project-case[data-flow-case]) { scrollbar-gutter: auto; overflow: hidden; }
+body.is-project-case .work-index,
+body.is-project-case .nav-toggle,
+body.is-project-case .chapter-tag { display: none !important; }
+.project-case { position: fixed; inset: 0; z-index: 80; background: #e2e2df; }
+.project-case iframe { display: block; width: 100%; height: 100%; border: 0; }
+.project-case__back { position: fixed; bottom: 20px; left: 20px; z-index: 81; padding: 12px 20px; border: 1px solid #070607; border-radius: 800px; background: #f7f6f2; color: #070607; font: 500 13px/1.2 Arial, sans-serif; text-decoration: none; transition: background .2s; }
+.project-case__back:hover { background: #fc5000; }
+.project-case__back:focus-visible { outline: 3px solid #524ae9; outline-offset: 4px; }
+
+/* Only PawLink yields to passing text. Keep hover and keyboard focus fully visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .project-case__back[data-paw-return] { transition: background .2s, opacity .18s ease; }
+  .project-case__back[data-paw-overlap] { transition-duration: .2s, .09s; }
+}
+.project-case__back[data-paw-overlap]:not(:hover):not(:focus-visible) { opacity: .1; }
+
+@media (max-width: 600px), (max-height: 600px) and (pointer: coarse) {
+  .project-case__back {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: max(12px, env(safe-area-inset-left));
+    padding: 10px 14px;
+  }
+}
+
+/* Keep the return link clear of the F.L.O.W. controls. */
+[data-flow-case] .project-case__back {
+  top: max(env(safe-area-inset-top), 12px);
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 12px;
+  border-color: rgb(255 255 255 / 45%);
+  background: #211d18;
+  color: #ffedd7;
+  font-size: 11px;
+}
+[data-flow-case] .project-case__back:hover { background: #473a2d; }
+
+/* Workout prototype palette, scoped to its detail route. */
+.project-case[data-workout-case] { background: #efd599; }
+[data-workout-case] .project-case__back { background: #efd599; color: #1b1b16; border-color: #1b1b16; }
+[data-workout-case] .project-case__back:hover { background: #1b1b16; color: #efd599; }
+[data-workout-case] .project-case__back:focus-visible { outline-color: #d84428; }

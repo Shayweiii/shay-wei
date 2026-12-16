@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#121212">
+  <title>Apple F.L.O.W. — Adaptive Music for Fitness</title>
+  <link rel="icon" href="./meta/flow.svg" type="image/svg+xml">
+  <style>
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; overflow-y: scroll; --rail-width: 14px; --rail-length: 200px; }
+    html::-webkit-scrollbar { width: var(--rail-width); background: transparent; }
+    html::-webkit-scrollbar-thumb { min-height: var(--rail-length); background: #ffedd6; border-radius: 0; }
+    html::-webkit-scrollbar-button { display: none; }
+    @supports not selector(::-webkit-scrollbar) {
+      html { scrollbar-width: thin; scrollbar-color: #ffedd6 transparent; }
+    }
+    @media (max-width: 767.98px) {
+      html { --rail-width: 8px; --rail-length: 100px; }
+    }
+    body { margin: 0; color: #f8f1e4; background: #121212 url("./images/glyph-idle.webp") repeat; font-family: Helvetica, Arial, sans-serif; }
+    main { min-height: 100svh; display: grid; grid-template-columns: 4fr 6fr; }
+    article { align-self: center; padding: clamp(1.5rem, 4vw, 5rem); }
+    h1 { margin: 0; font-size: clamp(4rem, 7.4vw, 9rem); line-height: 1; letter-spacing: -.055em; }
+    p { max-width: 32ch; margin: 1.5rem 0; font-size: clamp(1.1rem, 1.5vw, 1.5rem); line-height: 1.4; }
+    a { display: inline-block; color: inherit; padding: .65rem 0; text-underline-offset: .25em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: .25em; }
+    .phone-stage { position: relative; display: grid; place-items: center; min-height: 65svh; }
+    .handset { position: relative; height: min(55.2svh, 112vw); aspect-ratio: 56.7/118;
+      border-radius: 15% / 7.2%; container-type: inline-size;
+      background: conic-gradient(from -32deg, #ab602f, #f2bd92 9%, #97552e 18%, #563222 30%, #a25831 40%, #dc9b6d 48%, #794224 61%, #553929 74%, #b37850 86%, #daa071 92%, #ab602f);
+      box-shadow: inset 0 0 0 1px #65412d, inset 0 1.5px 1px #ffdab066, 0 7px 25px #0007; }
+    .handset::before, .handset::after { content: ''; position: absolute; pointer-events: none; border-radius: inherit;
+      --inlays: linear-gradient(to bottom, transparent 12.8%, #4c443c 12.92% 13.19%, transparent 13.31% 85.8%, #4c443c 85.92% 86.19%, transparent 86.31%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; }
+    .handset::before { inset: .10cqw; padding: 1.03cqw;
+      background: var(--inlays), conic-gradient(#594f45, #33363b 7%, #15171a 27%, #65594c 34%, #c49873 39%, #79716a 44%, #282a2e 54%, #1d1f23 67%, #414750 81%, #9baec2 87%, #545b61 95%, #594f45); }
+    .handset::after { inset: .66cqw; padding: max(.22cqw, .38px);
+      background: var(--inlays), conic-gradient(#b1a594, #5f5c58 11%, #555358 23%, #d7c6b4 35%, #e9d3b9 42%, #958c82 51%, #636365 69%, #c1c8cc 81%, #e1e3df 87%, #aaa9a2 95%, #b1a594); }
+    .screen { position: absolute; inset: 1.14% 2.38%; overflow: hidden; background: #090909;
+      border-radius: 13.3% / 6.2%; box-shadow: 0 0 0 .8cqw #141313, 0 0 0 1.1cqw #402d22; }
+    .screen img, .screen amf-phone-screen { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .screen::before { content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; border-radius: inherit;
+      box-shadow: inset 1px 1px 1px #d9e3ee26; }
+    .screen::after { content: ''; position: absolute; width: 24%; height: 3.5%; top: 1.3%; left: 38%;
+      border-radius: 100vmax; background: radial-gradient(circle at 85% 50%, #171c2d 0 1%, #090b12 2.8%, transparent 4%), #08080a; }
+    .side-key { position: absolute; left: -.6cqw; width: .95cqw; height: 5.6%; border-radius: .8cqw 0 0 .8cqw;
+      background: linear-gradient(90deg, #68442f, #c4936a 48%, #855737); box-shadow: inset 0 1px #e2b39877; }
+    .action-key { top: 17%; height: 3%; }
+    .volume-up { top: 25%; }
+    .volume-down { top: 32%; }
+    .power-key { left: auto; right: -.6cqw; top: 27%; height: 8%; border-radius: 0 .8cqw .8cqw 0; }
+    .phone-stage canvas[data-outline] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .catch-still { display: grid; place-items: center; margin: 0; padding: clamp(3.25rem, 7vw, 7rem) 1rem 2rem; background: #181411; }
+    .catch-still figcaption { position: relative; z-index: 1; max-width: 100%; }
+    .catch-still h2 { margin: 0; font-size: clamp(2.1rem, 9.4vw, 8.75rem); line-height: 1; letter-spacing: -.055em; }
+    .catch-still figcaption span { display: block; margin-top: .45em; color: #ed761f; font-size: clamp(.8rem, 1.55vw, 1.6rem); font-weight: 700; letter-spacing: .035em; text-align: right; }
+    .catch-still noscript { display: contents; }
+    .catch-still img { display: block; width: min(100%, 58rem); height: auto; margin-top: clamp(-11.5rem, -17vw, -3rem); }
+    .catch-still img[hidden] { display: none; }
+    .strap-still { margin: 0; display: grid; place-items: center; padding: clamp(2rem, 6vw, 5rem) 1rem; background: radial-gradient(ellipse at 38% 62%, #382820, #181411 74%); }
+    .strap-still figcaption { margin: 0 0 clamp(1rem, 2vw, 2rem); text-align: center; }
+    .strap-still figcaption span { display: block; color: #bbac97; font-weight: 700; }
+    .strap-still h2 { margin: .08em 0 0; font-size: clamp(2.7rem, 8vw, 7.5rem); line-height: 1; letter-spacing: -.055em; }
+    .strap-still img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(80svh, 48rem); }
+    .wearing-photos { max-width: 82rem; margin: auto; padding: clamp(1.5rem,5vw,4rem); display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1rem,2.3vw,2rem); }
+    .wearing-photos figure { margin: 0; }
+    .wearing-photos img { display: block; width: 100%; height: auto; }
+    .wearing-photos figcaption { margin-top: .65rem; font-weight: 600; }
+    .training-scene { position: relative; }
+    .training-views { position: relative; width: 100%; max-width: 82rem; margin: 0 auto; }
+    .drawing-board { position: absolute; inset: 0; opacity: var(--drawing,0); pointer-events: none; overflow: hidden; background: radial-gradient(ellipse at 10% 90%,#382419,#201a16 54%,#151310); }
+    .drawing-board svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: var(--sketches,0); }
+    @media (max-aspect-ratio: 3/4) { .drawing-board svg { transform: scale(1.6); } }
+    .scene-environment { position: absolute; inset: 0; opacity: calc(1 - var(--drawing,0)); }
+    .dial-guides { position: absolute; z-index: 2; left: 1%; top: .6%; width: 98%; height: auto; aspect-ratio: 1; overflow: visible; color: #ff8539; opacity: var(--guides,0); }
+    .has-scene-scroll .training-scene { position: sticky; top: 0; display: grid; align-content: center; height: 100svh; }
+    .has-scene-scroll .training-views { max-width: min(82rem,177.68svh); }
+    .scene-bridge { position: relative; overflow: hidden; aspect-ratio: 1672 / 941; }
+    .scene-bridge img { display: block; }
+    .bridge-room, .gym-finishes, .field-overview, .field-overview picture, .field-overview img, .field-overview canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .gym-finishes { pointer-events: none; }
+    .field-overview { margin: 0; visibility: var(--field-visibility,hidden); transform-origin: 43.5% 58.5%; touch-action: pan-y pinch-zoom; }
+    .field-overview canvas { pointer-events: none; }
+    .field-overview .meadow-margin { inset: -30% auto auto -160%; width: 420%; height: 360%; z-index: -1; }
+    .field-overview.is-rising picture, .field-overview.is-rising canvas:not(.meadow-margin) { mask-image: linear-gradient(90deg,transparent,#000 var(--fringe),#000 calc(100% - var(--fringe)),transparent),linear-gradient(0deg,transparent,#000 var(--fringe),#000 calc(100% - var(--fringe)),transparent); mask-composite: intersect; }
+    .field-overview.is-revealing picture { visibility: hidden; }
+    .bridge-stand, .bridge-dial { position: absolute; left: 39.1148%; top: 35.9192%; width: 21.0526%; aspect-ratio: 352 / 394; pointer-events: none; }
+    .bridge-dock { position: relative; width: 100%; filter: saturate(.84) contrast(1.07); }
+    .bridge-stand::before { content: ""; position: absolute; inset: 92% -1% -3% -6%; background: radial-gradient(ellipse at 49% 46%, rgb(17 12 8 / .94) 18%,rgb(38 25 14 / .52) 42%, transparent 71%); }
+    .bridge-floor-shadow { position: absolute; width: 24%; height: 4.2%; transform: translate(-50%,-50%); background: radial-gradient(ellipse,rgb(27 18 9 / .75) 8%,transparent 71%); opacity: 0; }
+    .bridge-dial { transform-origin: 49.9432% 43.7056%; isolation: isolate; }
+    .bridge-dial::after { content: ""; position: absolute; z-index: -1; inset: 7% 0 3% -9%; border-radius: 50%; background: radial-gradient(ellipse, rgb(14 21 8 / .83) 54%, transparent 73%); opacity: calc(var(--lawn,0) * (1 - var(--drawing,0)) * var(--solid,1)); }
+    .bridge-dial::before { content: ""; position: absolute; left: .45%; top: .6%; width: 98%; aspect-ratio: 1; z-index: -1; border-radius: 50%; pointer-events: none;
+      transform: translateY(calc(var(--wall-depth,1.8%) + 1.65%)); background: #111806; filter: blur(clamp(.7px,.14vw,2.1px));
+      mask-image: linear-gradient(transparent 69%,#000 93%); opacity: calc(.77 * var(--contact,0)); }
+    .dial-contact { position: absolute; inset: 0; z-index: 1; overflow: hidden; opacity: var(--contact,0); pointer-events: none;
+      mask-image: radial-gradient(ellipse 49% 43.77% at 49.45% calc(44.38% + .875 * var(--wall-depth)),transparent 89.5%,#000 98% 100%,transparent 105%),linear-gradient(transparent 66%,#000 84%);
+      mask-composite: intersect; }
+    .dial-contact canvas { position: absolute; top: 0; left: 0; transform-origin: 0 0; filter: url(#contact-leaf-ridges); }
+    .dial-body { position: absolute; left: 1%; top: .6%; width: 98%; aspect-ratio: 1; border-radius: 50%; opacity: var(--solid,1); }
+    .dial-body::before, .dial-body::after, .dial-glass, .dial-glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+    .dial-body::before { transform: translate(-.55%,var(--wall-depth,1.8%)); background: linear-gradient(99deg,#151616,#665b4d 8%,#343332 19%,#49443d 49%,#211f1c 68%,#6e665c 88%,#242323); box-shadow: inset 0 -2px 1px #191816; }
+    .dial-body::after { background: radial-gradient(circle closest-side,transparent 94%,#332f29 95.6%,transparent 96.4% 98.4%,rgb(250 239 209 / .47) 99.5%,transparent),repeating-conic-gradient(rgb(255 251 235 / .06) 0 .14deg,transparent .19deg .92deg),conic-gradient(from -37deg,#7d7668,#cabda8 24deg,#f1e7cf 42deg,#756e62 67deg,#494840 94deg,#8d8272 138deg,#e6d5b5 168deg,#5e574c 190deg,#413e37 230deg,#a29685 262deg,#706a60 310deg,#7d7668); box-shadow: inset 0 0 1px #e6ddcd; }
+    .dial-glass { z-index: 1; inset: 2.35%; overflow: hidden; background: #101011; box-shadow: 0 0 1px 1px #262521,inset 0 2px 2px #100f0e; }
+    .dial-glass img { position: absolute; inset: -2.45%; width: 104.9%; height: 104.9%; }
+    .dial-glass::after { background: radial-gradient(ellipse at var(--softbox-x,88%) 5%,rgb(223 225 206 / .22),transparent 52%),linear-gradient(119deg,transparent 18%,rgb(250 235 210 / .052) 23%,rgb(251 238 222 / .065) 27%,transparent 29% 74%,rgb(247 222 183 / .065) 84%,transparent 88%); box-shadow: inset 0 1px 1px rgb(241 238 222 / .30), inset 0 -2px 2px rgb(0 0 0 / .62); }
+    @media (max-width: 700px) {
+      .wearing-photos { grid-template-columns: minmax(0,1fr); max-width: 32rem; gap: 2rem; }
+    }
+    @media (min-width: 701px) {
+      .phone-stage { padding-block-start: 26.4svh; }
+    }
+    @media (max-width: 700px) {
+      main { display: flex; flex-direction: column; }
+      .phone-stage { order: -1; }
+      article { align-self: stretch; padding: 2rem 1.5rem 5rem; }
+    }
+  </style>
+<link rel="stylesheet" href="./_astro/flow-wordmark.css?v=flow-title-cycle-1"><style>
+@font-face{font-family:FlowMono;src:url(./fonts/DM-Mono-400-Latin.woff2) format('woff2');font-display:swap}
+[data-flow]{display:block;position:relative;height:max(635px,calc(100 * var(--vh,1svh)));width:100%;background:#16110e;--flow-edge:var(--site-padding-x,3.125vw);--flow-head:max(69px,calc(2 * var(--site-padding-y,25px) + var(--site-header,22px)))}
+@media(max-width:800px){[data-flow]{height:max(615px,calc(100 * var(--vh,1svh)));--flow-head:73px;--flow-edge:max(13px,3.3vw)}}
+@media(max-width:580px) and (max-height:614px){[data-flow]{height:max(558px,calc(100 * var(--vh,1svh)));--flow-head:65px}}
+/* Reserve the runway before the site measures section offsets. */
+#flow-inside{display:block;height:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference) and (min-height:635px),
+       (prefers-reduced-motion:no-preference) and (max-width:800px) and (min-height:615px),
+       (prefers-reduced-motion:no-preference) and (max-width:580px) and (min-height:558px){
+  #social-content,#product{--screen:calc(100 * var(--vh,1svh))}
+  #social-content{height:calc(3.6 * var(--screen));background:#16110e}
+  #product{height:calc(2 * var(--screen));display:flow-root}
+  #social-content>[data-flow],#product>[data-flow]{position:sticky;top:0;height:var(--screen)}
+  #product,#product>[data-flow]{background:transparent}
+  #product>[data-flow="inside"]{margin-top:calc(-1 * var(--screen))}
+  #product>[data-flow="inside"]:not([data-blending]){visibility:hidden}
+}
+
+</style>
+<script defer src="./flow/exhibit.js?v=20261213-paint2"></script>
+</head>
+<body><script src="../assets/portfolio-entry.js?v=20261126-tape"></script>
+  <main>
+    <article>
+      <p class="tagline">Workout music that moves with you.</p>
+      <h1 class="flow-wordmark"><span>Apple F.L.O.W.</span><img src="./assets/flow-title-rest.webp" alt="" aria-hidden="true" width="1824" height="392"></h1>
+      <p id="hero-copy">One more rep. Let the music keep up.</p>
+      <p>Adaptive Music for Fitness<br>An interaction design thesis by Shay Wei.</p>
+      <a href="https://xd.adobe.com/view/2de69623-54fd-4612-8afe-d394d12bc89e-78b5/" target="_blank" rel="noopener">View prototype <span aria-hidden="true">↗</span></a>
+    </article>
+    <div class="phone-stage">
+      <div class="handset">
+        <i aria-hidden="true" class="side-key action-key"></i><i aria-hidden="true" class="side-key volume-up"></i>
+        <i aria-hidden="true" class="side-key volume-down"></i><i aria-hidden="true" class="side-key power-key"></i>
+        <div class="screen">
+        <img src="./phone-screen-art/prototype/15.webp" alt="Control Center with the Focus control for entering Workout Mode.">
+      </div></div>
+      <canvas data-outline aria-hidden="true"></canvas>
+    </div>
+  </main>
+  <figure class="catch-still">
+    <figcaption><h2>Led by your pulse.</h2><span>ADAPTIVE TEMPO</span></figcaption>
+    <img hidden id="catch-image" width="908" height="1107" loading="lazy" decoding="async" alt="Workout timer, heart rate and music on a round display held between sculpted fingers with gold-filled cracks.">
+    <noscript><img width="908" height="1107" src="./images/dial-hand-white.webp?v=flow-dial-clarity-1" srcset="./images/dial-hand-white.webp?v=flow-dial-clarity-1 928w, ./images/dial-hand-white-hd.webp?v=flow-dial-clarity-1 1816w" sizes="(min-width: 60rem) 58rem, calc(100vw - 2rem)" alt="The round workout display held in a white plaster hand with gold-filled cracks."></noscript>
+  </figure>
+  <figure class="strap-still">
+    <figcaption><span>YOUR WORKOUT MIX,</span><h2>Anywhere.</h2></figcaption>
+    <img src="./images/flow-assembled-strap.webp?v=flow-graphite-1" width="645" height="1342" loading="lazy" decoding="async" alt="The round workout display with a graphite sport strap fastened to its upper and lower edges by copper connectors.">
+  </figure>
+  <div class="wearing-photos" role="group" aria-label="Wearable and training device concepts">
+    <figure>
+      <img src="./images/wearable-gallery/wrist.webp" srcset="./images/wearable-gallery/wrist_MOBILE.webp 680w, ./images/wearable-gallery/wrist.webp 850w" sizes="(max-width: 700px) min(90vw, 29rem), (max-width: 1312px) 29vw, 24rem" width="850" height="1100" loading="lazy" decoding="async" alt="The round workout display worn on the wrist.">
+      <figcaption>Wrist</figcaption>
+    </figure>
+    <figure>
+      <img src="./images/wearable-gallery/iphone.webp" srcset="./images/wearable-gallery/iphone_MOBILE.webp 680w, ./images/wearable-gallery/iphone.webp 850w" sizes="(max-width: 700px) min(90vw, 29rem), (max-width: 1312px) 29vw, 24rem" width="850" height="1100" loading="lazy" decoding="async" alt="A cyclist checks their workout and music in the F.L.O.W. app on an iPhone.">
+      <figcaption>iPhone</figcaption>
+    </figure>
+    <figure>
+      <img src="./images/wearable-gallery/lower-leg.webp" srcset="./images/wearable-gallery/lower-leg_MOBILE.webp 680w, ./images/wearable-gallery/lower-leg.webp 850w" sizes="(max-width: 700px) min(90vw, 29rem), (max-width: 1312px) 29vw, 24rem" width="850" height="1100" loading="lazy" decoding="async" alt="An athlete wearing the round workout display on the lower leg.">
+      <figcaption>Lower leg</figcaption>
+    </figure>
+    <figure>
+      <img src="./images/wearable-gallery/apple-watch.webp" srcset="./images/wearable-gallery/apple-watch_MOBILE.webp 680w, ./images/wearable-gallery/apple-watch.webp 850w" sizes="(max-width: 700px) min(90vw, 29rem), (max-width: 1312px) 29vw, 24rem" width="850" height="1100" loading="lazy" decoding="async" alt="An athlete wears an Apple Watch showing the F.L.O.W. workout timer and heart rate.">
+      <figcaption>Apple Watch</figcaption>
+    </figure>
+    <figure>
+      <img src="./images/wearable-gallery/pulse-monitor.webp" srcset="./images/wearable-gallery/pulse-monitor_MOBILE.webp 680w, ./images/wearable-gallery/pulse-monitor.webp 850w" sizes="(max-width: 700px) min(90vw, 29rem), (max-width: 1312px) 29vw, 24rem" width="850" height="1100" loading="lazy" decoding="async" alt="An athlete rests a fingertip on a square handheld monitor to check their heart rate.">
+      <figcaption>Handheld heart rate monitor</figcaption>
+    </figure>
+    <figure>
+      <img src="./images/wearable-gallery/training-tablet.webp" srcset="./images/wearable-gallery/training-tablet_MOBILE.webp 680w, ./images/wearable-gallery/training-tablet.webp 850w" sizes="(max-width: 700px) min(90vw, 29rem), (max-width: 1312px) 29vw, 24rem" width="850" height="1100" loading="lazy" decoding="async" alt="A landscape tablet on a gym bench shows training time, heart rate, steps and music controls.">
+      <figcaption>Training tablet</figcaption>
+    </figure>
+    <figure>
+      <img src="./images/wearable-gallery/upper-arm.webp" srcset="./images/wearable-gallery/upper-arm_MOBILE.webp 680w, ./images/wearable-gallery/upper-arm.webp 850w" sizes="(max-width: 700px) min(90vw, 29rem), (max-width: 1312px) 29vw, 24rem" width="850" height="1100" loading="lazy" decoding="async" alt="The workout display secured around an upper arm with a sport strap.">
+      <figcaption>Upper arm</figcaption>
+    </figure>
+  </div>
+  <section class="training-settings" aria-label="Training environments">
+    <div class="training-scene">
+      <div class="drawing-board" aria-hidden="true">
+        <svg viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid meet" focusable="false">
+          <defs>
+            <filter id="draft-front" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .64  0 0 0 0 .32  0 0 0 0 .18  1 0 0 0 0"/></filter>
+            <filter id="draft-side" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .56  0 0 0 0 .27  0 0 0 0 .16  0 1 0 0 0"/></filter>
+            <filter id="draft-detail" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .64  0 0 0 0 .32  0 0 0 0 .18  0 0 1 0 0"/></filter>
+          </defs>
+          <image href="./textures/sketches/flow_a.png" x="530" y="18" width="315" height="315" opacity=".43" filter="url(#draft-detail)"/>
+          <image href="./textures/sketches/flow_a.png" x="995" y="104" width="220" height="326" preserveAspectRatio="none" opacity=".54" filter="url(#draft-side)"/>
+          <image href="./textures/sketches/flow_b.png" x="406" y="479" width="340" height="340" opacity=".52" filter="url(#draft-detail)"/>
+          <image href="./textures/sketches/flow_b.png" x="850" y="595" width="330" height="330" opacity=".52" filter="url(#draft-front)"/>
+        </svg>
+      </div>
+      <div class="training-views">
+        <div class="scene-bridge" role="img" aria-label="A round HIIT display on a gym bench.">
+          <div class="scene-environment">
+            <img class="gym-overview bridge-room" src="./textures/gym/room.webp" width="1672" height="941" loading="lazy" alt="">
+            <svg class="gym-finishes" viewBox="0 0 900 507" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <defs>
+                <filter id="contact-leaf-ridges" color-interpolation-filters="sRGB">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="surround"/>
+                  <feComposite in="SourceGraphic" in2="surround" operator="arithmetic" k2="3" k3="-2" result="ridges"/>
+                  <feColorMatrix in="ridges" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  .42 3.55 -.62 0 -1.17" result="leafHeight"/>
+                  <feComposite in="SourceGraphic" in2="leafHeight" operator="in"/>
+                </filter>
+                <clipPath id="cast-weights"><circle cx="88" cy="128" r="69"/><circle cx="219" cy="137" r="55"/><circle cx="326" cy="145" r="44"/><circle cx="86" cy="265" r="39"/><circle cx="192" cy="268" r="34"/><circle cx="290" cy="269" r="31"/></clipPath>
+                <clipPath id="rubber-equipment"><path d="M99 330l51-4 24 7 10 37-17 40-62 6-22-41zM227 325l47-2 16 5 10 30-14 42-52 4-20-8-9-37z"/><rect x="585" y="237" width="287" height="67" rx="18"/></clipPath>
+                <filter id="cast-finish" color-interpolation-filters="sRGB">
+                  <feGaussianBlur stdDeviation=".9"/><feComposite in="SourceGraphic" operator="arithmetic" k2="1.6" k3="-.6"/>
+                  <feColorMatrix type="saturate" values=".70"/>
+                </filter>
+                <filter id="rubber-finish" color-interpolation-filters="sRGB">
+                  <feGaussianBlur stdDeviation=".65"/><feComposite in="SourceGraphic" operator="arithmetic" k2="1.38" k3="-.38"/>
+                  <feComponentTransfer><feFuncR type="linear" slope=".93"/><feFuncG type="linear" slope=".97"/><feFuncB type="linear" slope=".98"/></feComponentTransfer>
+                </filter>
+                <radialGradient id="prop-contact"><stop stop-color="#211c13" stop-opacity=".62"/><stop offset=".45" stop-color="#31291d" stop-opacity=".40"/><stop offset="1" stop-color="#33291c" stop-opacity="0"/></radialGradient>
+              </defs>
+              <image href="./textures/gym/room.webp" width="900" height="507" clip-path="url(#cast-weights)" filter="url(#cast-finish)"/>
+              <image href="./textures/gym/room.webp" width="900" height="507" clip-path="url(#rubber-equipment)" filter="url(#rubber-finish)"/>
+              <g fill="url(#prop-contact)" style="mix-blend-mode:multiply">
+                <ellipse cx="134" cy="414" rx="48" ry="4.6"/><ellipse cx="254" cy="403" rx="34" ry="3.2"/>
+                <ellipse cx="600" cy="388" rx="42" ry="3.1"/><ellipse cx="720" cy="407" rx="108" ry="3.2"/>
+              </g>
+            </svg>
+            <div class="bridge-stand" aria-hidden="true">
+              <img class="bridge-dock" src="./textures/gym/dial-dock.webp" loading="lazy" alt="">
+            </div>
+            <div class="bridge-floor-shadow" aria-hidden="true"></div>
+            <figure class="field-overview" aria-hidden="true">
+              <picture>
+                <source media="(max-width: 700px)" srcset="./textures/outdoor/meadow_MOBILE.webp">
+                <img class="bridge-lawn" src="./textures/outdoor/meadow.webp" width="1672" height="941" loading="lazy" alt="">
+              </picture>
+              <canvas aria-hidden="true" hidden></canvas>
+              <canvas class="meadow-margin" aria-hidden="true" hidden></canvas>
+            </figure>
+          </div>
+          <div class="bridge-dial" aria-hidden="true">
+            <div class="dial-body">
+              <div class="dial-glass"><img src="./textures/gym/workout-ui.svg" loading="lazy" alt=""></div>
+            </div>
+            <div class="dial-contact"><canvas aria-hidden="true"></canvas></div>
+            <svg class="dial-guides" viewBox="-50 -50 100 100" focusable="false" fill="none">
+              <g id="draft-ring" stroke-width=".55" stroke-dasharray="1.5 1.5">
+                <path d="M-200 -50H200 M-200 50H200 M-50 -160V160 M50 -160V160" stroke="#fff" opacity=".16"/>
+                <circle r="50" stroke="#fff"/>
+                <g id="draft-handle">
+                  <path d="M-27.61 -50H27.61" stroke="currentColor"/>
+                  <g fill="currentColor">
+                    <rect x="-1.55" y="-51.55" width="3.1" height="3.1"/>
+                    <circle cx="-27.61" cy="-50" r="1.1"/><circle cx="27.61" cy="-50" r="1.1"/>
+                  </g>
+                </g>
+                <use href="#draft-handle" transform="rotate(90)"/>
+                <use href="#draft-handle" transform="rotate(180)"/>
+                <use href="#draft-handle" transform="rotate(270)"/>
+              </g>
+              <use href="#draft-ring" transform="scale(.8)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="social-content" class="section"><section data-flow="gallery" aria-label="Workout scenes"></section></div>
+<div id="product" class="section">
+  <section data-flow="pulse" aria-label="Heart rate matching"></section>
+  <span id="flow-inside" aria-hidden="true"></span>
+  <section data-flow="inside" aria-label="Inside F.L.O.W. and voice control"></section>
+</div>
+<script defer src="./_astro/field-fallback.js?v=dial-overlay-1"></script>
+  <script>
+    const handFinish = new URLSearchParams(location.search).get("hand") === "black" ? "black" : "white";
+    const catchImage = document.getElementById("catch-image");
+    const handVersion = handFinish === "black" ? "flow-sculpt-gold-2" : "flow-dial-clarity-1";
+    if (handFinish === "white") {
+      catchImage.sizes = "(min-width: 60rem) 58rem, calc(100vw - 2rem)";
+      catchImage.srcset = "./images/dial-hand-white.webp?v=flow-dial-clarity-1 928w, ./images/dial-hand-white-hd.webp?v=flow-dial-clarity-1 1816w";
+    }
+    catchImage.src = "./images/dial-hand-" + handFinish + ".webp?v=" + handVersion;
+    catchImage.hidden = false;
+  </script>
+  <script type="module">
+    if (["127.0.0.1", "localhost", "[::1]"].includes(location.hostname)) {
+      const hero = document.querySelector("#hero-copy");
+      const {watchPreviewCopy} = await import("./preview-copy.js?v=runtime-perf-1");
+      watchPreviewCopy(new Map([["#hero-copy", hero.innerHTML]]), (_, next) => { hero.textContent = next.textContent; });
+    }
+  </script>
+  <script type="module" src="./_astro/phone-fallback.js?v=20261216-read"></script>
+  <script type="module" src="./_astro/flow-wordmark.js?v=20261216-buffer"></script>
+</body>
+</html>
